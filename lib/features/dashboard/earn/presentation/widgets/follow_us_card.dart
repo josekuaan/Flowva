@@ -53,6 +53,7 @@ class FollowUsCard extends StatelessWidget {
                   top: 28,
                   bottom: 34,
                   child: Container(
+                    width: double.infinity,
                     child: CustomPaint(
                       size: Size.infinite,
                       painter: _ProgressBarPainter(progress: 0.55),
@@ -60,12 +61,12 @@ class FollowUsCard extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  left: 10,
+                  left: 0,
                   bottom: 60,
                   child: Text(
                     'Total Progress 55%',
                     style: GoogleFonts.manrope(
-                      fontSize: 10,
+                      fontSize: 8,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF2B2B2B),
                       letterSpacing: 0.2,
@@ -74,7 +75,7 @@ class FollowUsCard extends StatelessWidget {
                 ),
                 // 25% marker
                 Positioned(
-                  left: MediaQuery.of(context).size.width * 0.20,
+                  left: MediaQuery.of(context).size.width * 0.17,
                   top: -13,
                   child: Column(
                     children: [
@@ -86,7 +87,7 @@ class FollowUsCard extends StatelessWidget {
                 ),
                 // 55% marker
                 Positioned(
-                  left: MediaQuery.of(context).size.width * 0.427,
+                  left: MediaQuery.of(context).size.width * 0.380,
                   top: -13,
                   child: Column(
                     children: [
@@ -113,7 +114,7 @@ class FollowUsCard extends StatelessWidget {
 
                 // labels under the track: 0% 25% 55% 100%
                 Positioned(
-                  left: 10,
+                  left: 1,
                   bottom: 25,
                   child: const Text(
                     '0%',
@@ -129,7 +130,7 @@ class FollowUsCard extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  left: MediaQuery.of(context).size.width * 0.42,
+                  left: MediaQuery.of(context).size.width * 0.40,
                   bottom: 25,
                   child: const Text(
                     '55%',
@@ -243,7 +244,7 @@ class _SmallTierCard extends StatelessWidget {
       children: [
         Container(
           height: 100,
-
+          width: 100,
           decoration: BoxDecoration(
             color: statusText != null?Color(0xFFECD6FF): Color(0xFFF1F1F1),
             borderRadius: BorderRadius.circular(14),
@@ -299,7 +300,7 @@ class _ProgressBarPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final trackRect = RRect.fromRectAndCorners(
-      Rect.fromLTWH(8, centerY - trackHeight / 2, size.width - 16, trackHeight),
+      Rect.fromLTWH(0, centerY - trackHeight / 2, size.width - 5, trackHeight),
       topLeft: const Radius.circular(8),
       topRight: const Radius.circular(8),
       bottomLeft: const Radius.circular(8),
@@ -310,7 +311,7 @@ class _ProgressBarPainter extends CustomPainter {
     // filled gradient portion
     final filledWidth = (size.width - 16) * progress;
     final filledRect = RRect.fromRectAndCorners(
-      Rect.fromLTWH(8, centerY - trackHeight / 2, filledWidth, trackHeight),
+      Rect.fromLTWH(0, centerY - trackHeight / 2, filledWidth, trackHeight),
       topLeft: const Radius.circular(8),
       bottomLeft: const Radius.circular(8),
       topRight: const Radius.circular(8),
@@ -332,11 +333,11 @@ class _ProgressBarPainter extends CustomPainter {
     // small vertical ticks for 25% and 55% (visual, subtle)
     final tickPaint = Paint()..color = const Color(0xFFDCD6E8);
     canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.28 - 1, centerY - 30, 2, 24),
+      Rect.fromLTWH(size.width * 0.25 - 1, centerY - 30, 2, 24),
       tickPaint,
     );
     canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.55 - 1, centerY - 30, 2, 24),
+      Rect.fromLTWH(size.width * 0.50 - 1, centerY - 30, 2, 24),
       tickPaint,
     );
   }

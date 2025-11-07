@@ -37,16 +37,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
       'actionLabel': 'Add',
       'enabled': true,
     },
-    // {
-    //   'title': 'Learn While You Earn',
-    //   'desc':
-    //       "Discover what's possible with tech from coding and UI/UX to AI while growing your skills and potential.",
-    //   'icon': Image.asset("assets/images/red_youtube.png"),
-    //   'coins': 50,
-    //   'progress': 0.0,
-    //   'actionLabel': 'Watch',
-    //   'enabled': true,
-    // },
+
     {
       'title': 'Jotform – 50% Annual',
       'desc':

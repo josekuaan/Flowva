@@ -9,43 +9,43 @@ class ThirdScreen extends StatefulWidget {
 }
 
 class _ThirdScreenState extends State<ThirdScreen>  with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<Offset> _leftSlide;
-  late Animation<Offset> _rightSlide;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-
-    _leftSlide = Tween<Offset>(
-      begin: const Offset(-1.5, 0), // start off screen to the left
-      end: Offset.zero, // move to original position
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.0, 0.5, curve: Curves.easeInOut), // First half
-    ),);
-
-    _rightSlide = Tween<Offset>(
-      begin: const Offset(1.5, 0), // start off screen to the right
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.5, 1.0, curve: Curves.easeInOut), // Second half
-    ),);
-
-    _controller.forward(); // Start animation
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose(); // Clean up
-    super.dispose();
-  }
+  // late AnimationController _controller;
+  // late Animation<Offset> _leftSlide;
+  // late Animation<Offset> _rightSlide;
+  //
+  // @override
+  // void initState() {
+  //   super.initState();
+  //
+  //   _controller = AnimationController(
+  //     vsync: this,
+  //     duration: const Duration(milliseconds: 1200),
+  //   );
+  //
+  //   _leftSlide = Tween<Offset>(
+  //     begin: const Offset(-1.5, 0), // start off screen to the left
+  //     end: Offset.zero, // move to original position
+  //   ).animate(CurvedAnimation(
+  //     parent: _controller,
+  //     curve: const Interval(0.0, 0.5, curve: Curves.easeInOut), // First half
+  //   ),);
+  //
+  //   _rightSlide = Tween<Offset>(
+  //     begin: const Offset(1.5, 0), // start off screen to the right
+  //     end: Offset.zero,
+  //   ).animate(CurvedAnimation(
+  //     parent: _controller,
+  //     curve: const Interval(0.5, 1.0, curve: Curves.easeInOut), // Second half
+  //   ),);
+  //
+  //   _controller.forward(); // Start animation
+  // }
+  //
+  // @override
+  // void dispose() {
+  //   _controller.dispose(); // Clean up
+  //   super.dispose();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -57,23 +57,24 @@ class _ThirdScreenState extends State<ThirdScreen>  with SingleTickerProviderSta
           const SizedBox(height: 100),
 
           /// ✅ First Image (slides from left)
-          SlideTransition(
-            position: _leftSlide,
-            child: Image.asset("assets/images/two_50.png"),
-          ),
-
+          // SlideTransition(
+          //   position: _leftSlide,
+          //   child:
+          // ),
+          Image.asset("assets/images/two_50.png"),
+          Image.asset("assets/images/row_50.png"),
           /// ✅ Second Image (slides from right)
-          SlideTransition(
-            position: _rightSlide,
-            child: Image.asset("assets/images/row_50.png"),
-          ),
+          // SlideTransition(
+          //   position: _rightSlide,
+          //   child: ,
+          // ),
 
           const Spacer(),
 
           /// Title
           Center(
             child: Text(
-              "Explore. Earn \n Redeem.",
+              "Your efforts unlock real \nperks.",
               textAlign: TextAlign.center,
               style: GoogleFonts.manrope(
                 fontWeight: FontWeight.w700,
@@ -91,6 +92,7 @@ class _ThirdScreenState extends State<ThirdScreen>  with SingleTickerProviderSta
               style: GoogleFonts.manrope(fontSize: 12, color: Colors.black54),
             ),
           ),
+          const SizedBox(height: 20),
         ],
       ),
     );

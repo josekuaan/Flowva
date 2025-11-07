@@ -1,197 +1,143 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class SecondScreen extends StatefulWidget {
-  const SecondScreen({super.key});
-
-  @override
-  State<SecondScreen> createState() => _SecondScreenState();
-}
-
-class _SecondScreenState extends State<SecondScreen> with TickerProviderStateMixin {
-  late AnimationController _controller;
-  late List<Animation<Offset>> _slideAnimations;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _controller = AnimationController(
-      duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-
-    // Create staggered slide animations for each card
-    _slideAnimations = List.generate(3, (index) {
-      final start = index * 0.2;
-      final end = start + 0.6;
-      return Tween<Offset>(
-        begin: const Offset(0, -3.6), // start further above the screen
-        end: Offset.zero, // normal position
-      ).animate(
-        CurvedAnimation(
-          parent: _controller,
-          curve: Interval(start, end, curve: Curves.easeOut), // smooth fall animation
-        ),
-      );
-    });
-
-    _controller.forward(); // start animation
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Widget buildCard({
-    required Widget child,
-    required int index,
-    required Matrix4 transform,
-  }) {
-    return SlideTransition(
-      position: _slideAnimations[index],
-      child: Transform(transform: transform, child: child),
-    );
-  }
+class FirstScreen extends StatelessWidget {
+  const  FirstScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const SizedBox(height: 30),
-
-          // Card 1
-          buildCard(
-            index: 0,
-            transform: Matrix4.skewY(-0.03),
-            child: buildContainer(
-              title: "Designers Toolkit",
-              subtitle: "1,200 creatives trust this stack",
-              icons: [
-                'assets/images/figma.png',
-                'assets/images/framer.png',
-                'assets/images/canvas.png',
-              ],
+          const SizedBox(height: 180),
+         Image.asset("assets/images/first_slide.png",),
+          const Spacer(),
+          Center(
+            child: Text(
+              "Grow through small \nmissions.",
+              textAlign: TextAlign.center,
+              style: GoogleFonts.manrope(
+                fontWeight: FontWeight.w700,
+                fontSize: 28,
+              ),
             ),
           ),
-
-          // Card 2
-          buildCard(
-            index: 1,
-            transform: Matrix4.skewY(0.01),
-            child: buildContainer(
-              title: "Indie Hacker’s Essentials",
-              subtitle:
-              "Curated by Sam Ortega building profitable products solo",
-              icons: [
-                'assets/images/youtube.png',
-                'assets/images/notion.png',
-                'assets/images/serve.png',
-              ],
+          // const SizedBox(height: 3),
+          Center(
+            child: Text(
+              "Level up your skills one mission at a time.",
+              style: GoogleFonts.manrope(fontSize: 12,fontWeight: FontWeight.w400, color: Colors.black54),
             ),
           ),
           const SizedBox(height: 20),
-          // Card 3
-          buildCard(
-            index: 2,
-            transform: Matrix4.skew(-0.0004, -0.05),
-            child: buildContainer(
-              title: "Remote Team Starter Pack",
-              subtitle:
-              "Curated by Kendra Holt helping distributed teams thrive",
-              icons: [
-                'assets/images/slack.png',
-                'assets/images/miro.png',
-                'assets/images/loom.png',
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 32),
-          Center(
-            child: Text(
-              "Work like the \nbest",
-              style: GoogleFonts.manrope(
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF191919),
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: Text(
-              "Discover proven tools from the people who master their craft",
-              textAlign: TextAlign.center,
-              style: GoogleFonts.manrope(
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: Colors.black54,
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
         ],
       ),
     );
   }
 
-  Widget buildContainer({
-    required String title,
-    required String subtitle,
-    required List<String> icons,
+  Widget subscriptionCard({
+    required Widget logo,
+    required String name,
+    required String price,
+    required String billedIn,
+    List<Widget>? actions,
+    bool faded = false,
   }) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      // margin: const EdgeInsets.only(bottom: 16),
+      // padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.95),
+        color: faded
+            ? Colors.white.withOpacity(0.2)
+            : const Color(0xFFFDF8F9).withOpacity(0.8),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(width: 0.3, color: Colors.deepOrange),
         boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 1,
-            spreadRadius: 1,
-            offset: const Offset(0, 4),
-          ),
+          if (!faded)
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: GoogleFonts.manrope(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 12),
           Row(
-            children: icons
-                .map((icon) => Padding(
-              padding: const EdgeInsets.only(right: 20),
-              child: Image.asset(icon, height: 30),
-            ))
-                .toList(),
+            children: [
+              logo,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  name,
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: faded ? Colors.black54 : Colors.black,
+                  ),
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    price,
+                    style: GoogleFonts.inter(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: faded ? Colors.black54 : Colors.black,
+                    ),
+                  ),
+                  Text(
+                    billedIn,
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      color: faded ? Colors.black45 : Colors.black54,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            subtitle,
-            style: GoogleFonts.manrope(
-              fontSize: 10,
-              fontWeight: FontWeight.w400,
-              color: Colors.black,
+          if (actions != null) ...[
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: actions,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget actionButton(
+      String text, {
+        Color? textColor,
+        Color? bgColor,
+        required VoidCallback onTap,
+      }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color: bgColor ?? Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            text,
+            style: GoogleFonts.inter(
+              fontWeight: FontWeight.w500,
+              color: textColor ?? Colors.black,
             ),
           ),
-        ],
+        ),
       ),
     );
   }

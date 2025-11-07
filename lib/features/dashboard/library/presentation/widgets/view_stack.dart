@@ -183,7 +183,7 @@ class ViewStack extends StatelessWidget {
                                             Center(
                                               child: Image.asset(
                                                 app["image"] as String,
-                                                height: 90,
+                                                height: 80,
                                               ),
                                             ),
                                             const SizedBox(height: 10),

@@ -8,7 +8,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 
 class ReferralPage extends StatelessWidget {
-  const ReferralPage({super.key});
+  String?referralCode;
+   ReferralPage( {this.referralCode,super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -175,37 +176,44 @@ class ReferralPage extends StatelessWidget {
             ],
           ),
           padding: const EdgeInsets.only(top: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Your referral link',
-                    style: GoogleFonts.manrope(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
+          child: GestureDetector(
+            onTap: (){
+              Clipboard.setData(
+                ClipboardData(text: 'https://app.flowvahub.com?ref=$referralCode'),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Referral link copied to clipboard!'),
+                  behavior: SnackBarBehavior.floating,
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Your referral link',
+                      style: GoogleFonts.manrope(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 8),
-                  Image.asset(
-                    "assets/images/copy.png"),
-                ],
-              ),
-              SizedBox(height: 8),
-              // Referral link pill
-              GestureDetector(
-                onTap: () {
-                  Clipboard.setData(
-                    const ClipboardData(text: 'https://flowva.ref.12419'),
-                  );
-                },
-                child: Container(
-                  width: 250,
+                    SizedBox(width: 8),
+                    Image.asset(
+                      "assets/images/copy.png"),
+                  ],
+                ),
+                SizedBox(height: 8),
+                // Referral link pill
+                Container(
+                  width: 270,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
+                    horizontal: 10,
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
@@ -225,10 +233,10 @@ class ReferralPage extends StatelessWidget {
                       Icon(Icons.link, size: 18, color: kPurple),
                       SizedBox(width: 8),
                       Text(
-                        'https://flowva.ref.12419',
+                        'https://app.flowvahub.com?ref=$referralCode',
                         style: GoogleFonts.manrope(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
                           color: kPurple,
                         ),
 
@@ -236,155 +244,155 @@ class ReferralPage extends StatelessWidget {
                     ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 14),
+                const SizedBox(height: 14),
 
-              Container(
-                width: double.infinity,
-                height: 220,
-                decoration: BoxDecoration(
-                  color: kCard,
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                child: Column(
-                  children: [
-                    FlowvaButton.blueButton(
-                      name: "Share Referral Link",
-                      color: Colors.white,
-                      icon: Image.asset("assets/images/share.png", color: Colors.white),
-                    ),
-                    const SizedBox(height: 20),
-                    // Progress row
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // coin circle
-                        Image.asset("assets/images/one_50.png", height: 50),
-                        const SizedBox(width: 12),
-                        // center column with next unlock and progress
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                Container(
+                  width: double.infinity,
+                  height: 220,
+                  decoration: BoxDecoration(
+                    color: kCard,
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 16,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  child: Column(
+                    children: [
+                      FlowvaButton.blueButton(
+                        name: "Share Referral Link",
+                        color: Colors.white,
+                        icon: Image.asset("assets/images/share.png", color: Colors.white),
+                      ),
+                      const SizedBox(height: 20),
+                      // Progress row
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          // coin circle
+                          Image.asset("assets/images/one_50.png", height: 50),
+                          const SizedBox(width: 12),
+                          // center column with next unlock and progress
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Next Unlock :',
+                                  style: GoogleFonts.manrope(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      '1000',
+                                      style: GoogleFonts.manrope(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                        color: kPurple,
+                                      ),
+                                    ),
+
+                                    RichText(
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: "1 ",
+                                            style: GoogleFonts.manrope(
+                                              fontSize: 16,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: "/10",
+                                            style: GoogleFonts.manrope(
+                                              fontSize: 12,
+                                              color: Colors.grey,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 8.0),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: LinearProgressIndicator(
+                                      minHeight: 8,
+                                      value: 0.6, // 1 / 10 shown in screenshot
+                                      backgroundColor: kLightGray,
+                                      valueColor: AlwaysStoppedAnimation(kPurple),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          // right fraction
+                        ],
+                      ),
+                      SizedBox(height: 25),
+                      // you referred row
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
                             children: [
                               Text(
-                                'Next Unlock :',
+                                'You referred',
                                 style: GoogleFonts.manrope(
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black87,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black,
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    '1000',
-                                    style: GoogleFonts.manrope(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: kPurple,
-                                    ),
-                                  ),
-
-                                  RichText(
-                                    text: TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: "1 ",
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 16,
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: "/10",
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 12,
-                                            color: Colors.grey,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                              SizedBox(width: 8),
+                              Icon(
+                                Icons.info_outline,
+                                size: 18,
+                                color: Colors.black38,
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 8.0),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: LinearProgressIndicator(
-                                    minHeight: 8,
-                                    value: 0.6, // 1 / 10 shown in screenshot
-                                    backgroundColor: kLightGray,
-                                    valueColor: AlwaysStoppedAnimation(kPurple),
-                                  ),
+                            ],
+                          ),
+                          Row(
+                            children:  [
+                              Image.asset("assets/images/user.png"),
+                              SizedBox(width: 6),
+                              Text(
+                                '0',
+                                style: GoogleFonts.manrope(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF191919),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-
-                        // right fraction
-                      ],
-                    ),
-                    SizedBox(height: 25),
-                    // you referred row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              'You referred',
-                              style: GoogleFonts.manrope(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black,
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            Icon(
-                              Icons.info_outline,
-                              size: 18,
-                              color: Colors.black38,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children:  [
-                            Image.asset("assets/images/user.png"),
-                            SizedBox(width: 6),
-                            Text(
-                              '0',
-                              style: GoogleFonts.manrope(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF191919),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
 

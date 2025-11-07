@@ -707,7 +707,7 @@ class WinnerDailog extends StatelessWidget {
                 Image.asset("assets/images/winner_package.png"),
                 SizedBox(height: 20),
                 FlowvaButton.winnerButton(name: "Claim Reward"),
-
+                SizedBox(height: 20),
                 Text(
                   "Your consistency, curiosity, and Flowva spirit just paid off. Enjoy your Oraimo Boomsnap + 500 FlowCoins!",
                   style: GoogleFonts.baloo2(

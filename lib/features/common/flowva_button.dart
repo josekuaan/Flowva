@@ -24,7 +24,7 @@ class FlowvaButton {
             Positioned.fill(
               child: Image.asset(
                 "assets/images/black_button.png",
-                fit: BoxFit.scaleDown,
+                fit: BoxFit.contain,
                 height: 48,
               ),
             ),
@@ -165,6 +165,7 @@ class FlowvaButton {
       ),
     );
   }
+
   static Widget winnerButton({
     String name = '',
     Function? apply,
@@ -177,7 +178,7 @@ class FlowvaButton {
     return GestureDetector(
       onTap: () => {if (apply != null) apply()},
       child: SizedBox(
-        height: 120,
+        height: 80,
         width: double.infinity,
         child: Stack(
           alignment: Alignment.center, // Center everything inside
@@ -185,29 +186,30 @@ class FlowvaButton {
             Positioned.fill(
               child: Image.asset(
                 "assets/images/winner_button.png",
-                fit: BoxFit.fitWidth,
+                fit: BoxFit.scaleDown,
                 // height: 48,
               ),
             ),
 
-          Positioned(
-            top: 25,
-            bottom: 2,
-            child: Text(
-            name,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.manrope(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w600,
-              color: isTapped ? Color(0xFF999999) : color,
+            Positioned(
+              top: 25,
+              bottom: 0,
+              child: Text(
+                name,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.manrope(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w600,
+                  color: isTapped ? Color(0xFF999999) : color,
+                ),
+              ),
             ),
-          ),)
-
           ],
         ),
       ),
     );
   }
+
   static Widget shortBallBlackButton({
     String name = '',
     Function? apply,
@@ -292,6 +294,53 @@ class FlowvaButton {
     );
   }
 
+  static Widget subButton({
+    String name = '',
+    Function? apply,
+    Widget? icon,
+    Color? color = Colors.white,
+    bool isTapped = false,
+  }) {
+    return GestureDetector(
+      onTap: () => {if (apply != null) apply()},
+      child: Container(
+        height: 40,
+        width: double.infinity,
+        child: Stack(
+          alignment: Alignment.center, // Center everything inside
+          children: [
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(50),
+                child: Image.asset(
+                  "assets/images/sub_button.png",
+                  colorBlendMode: BlendMode.srcIn,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                icon ?? Container(),
+                SizedBox(width: 8),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.manrope(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   static Widget mediumBlackButton({
     String name = '',
     Function? apply,
@@ -315,19 +364,26 @@ class FlowvaButton {
               ),
             ),
             Positioned.fill(
-              top: 20,
-              child: Text(
-                name,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  color: color,
-                ),
+              top: 0,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    name,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.manrope(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
+                  Container(child: icon ?? Container()),
+                ],
               ),
             ),
-            SizedBox(width: 8),
-            Positioned.fill(top: 20, child: icon ?? Container()),
+            // SizedBox(width: 8),
+            // Positioned.fill(top: 20, child: icon ?? Container()),
           ],
         ),
       ),
@@ -460,12 +516,73 @@ class FlowvaButton {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.manrope(
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       color: color,
                     ),
                   ),
                 ),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Widget jackpotButton({
+    String name = '',
+    Function? apply,
+    Widget? icon,
+    bool isTapped = false,
+    Color? buttonColor,
+    required Color color,
+  }) {
+    return GestureDetector(
+      onTap: () => {if (apply != null) apply()},
+      child: Container(
+        height: 90,
+        // width: double.infinity,
+        // color:buttonColor!=null? buttonColor.withOpacity(0.8):null,
+        child: Stack(
+          // Center everything inside
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                "assets/images/jackpot_button.png",
+
+                colorBlendMode: BlendMode.srcIn,
+                fit: BoxFit.fill,
+                color: buttonColor ?? null,
+              ),
+            ),
+
+            Positioned(
+              bottom: 25,
+              top: 0,
+              right: 0,
+              left: 30,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    color: buttonColor ?? null,
+                    child: icon ?? Container(),
+                  ),
+                  SizedBox(width: 90),
+                  Center(
+                    child: Text(
+                      name,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.manrope(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -695,7 +812,7 @@ class FlowvaButton {
                   color: Colors.white,
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

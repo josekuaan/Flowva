@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flowva/features/common/app_enum.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flowva/features/common/flowva_button.dart';
-import 'package:flowva/features/onbaording/data/bloc/auth_cubit.dart';
+import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
 import 'package:flowva/features/onboarding2/onbaord_second_stage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -252,42 +252,4 @@ class _LoginBottomSheetState extends State<LoginBottomSheet> {
     );
   }
 
-  Widget _socialButton(String text, String logo) {
-    return Container(
-      height: 55,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.grey.shade300),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Row(
-          // mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            if (logo == "G")
-              SvgPicture.asset("assets/images/google.svg")
-            else
-              const Icon(Icons.apple, size: 22),
-            const SizedBox(width: 70),
-            Text(
-              text,
-              style: GoogleFonts.dmSans(
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: Colors.black,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

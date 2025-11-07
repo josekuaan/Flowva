@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'claim_widget.dart';
+import 'draw_end_page.dart';
 import 'follow_us_card.dart';
 import 'mission_task.dart';
 
@@ -669,8 +670,9 @@ class _MissionsHubState extends State<MissionsHub>
                             // Button overlapping the white box bottom
                             Positioned(
                               bottom: -10,
-                              child: GestureDetector(
-                                onTap: () => Navigator.push(
+                              child: GestureDetector(//ReferralContestScreen() //DrawEndPage()
+                                onTap: () =>
+                                    Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (ctx) => ReferralContestScreen(),
@@ -843,246 +845,341 @@ class _MissionsHubState extends State<MissionsHub>
           ),
 
           const SizedBox(height: 20),
-          Image.asset("assets/images/fest.png", fit: BoxFit.contain),
+          Stack(
+
+            children: [
+              Image.asset("assets/images/fest.png", fit: BoxFit.cover,width: double.infinity,),
+              Positioned(
+                bottom: 10,
+                right: 20,
+                left: 20,
+                child: Center(
+                  child: Container(
+                    height: 50,
+                    width: 300,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(40),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.25),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: Text(
+                        "CLAIM NOW",
+                        style: GoogleFonts.manrope(
+                          color: Colors.black,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 20),
           FollowUsCard(),
 
-          const SizedBox(height: 30),
+          const SizedBox(height: 20),
 
 
           Container(
-            child: Column(
+            height: 425,
+            child: Stack(
               children: [
-                Container(
-                  height: 200,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(16),
-                            topRight: Radius.circular(16),
-                          ),
-                          child: Image.asset(
-                            "assets/images/laptop.png",
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        top: 10,
-                        left: 2,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(
-                                "assets/images/oraimo.png",
-                                height: 24,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Perks and Beyond',
-                                style: GoogleFonts.manrope(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        top: 10,
-                        right: 10,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(
-                                "assets/images/one_50.png",
-                                height: 12,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '1,000',
-                                style: GoogleFonts.manrope(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 10,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-                  decoration: BoxDecoration(
-                    color: Color(0xFF550AA8),
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(16),
-                      bottomRight: Radius.circular(16),
+                Positioned.fill(
+                  child:ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(
+                      "assets/images/brown_b.png",
+                      fit: BoxFit.fill,
                     ),
                   ),
+                ),
 
-                  child: Column(
-                    children: [
-                      Text(
-                        "Get the new Apple PC & earn 1,000 Coins",
-                        style: GoogleFonts.baloo2(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.symmetric(vertical: 16),
+                Positioned(
+                  top: 10,
+                  left: 2,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
 
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(100),
-                          color: Colors.white,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          "assets/images/oraimo.png",
+                          height: 24,
                         ),
-                        child: Center(
-                          child: Text(
-                            "Claim now",
-                            style: GoogleFonts.manrope(
-                              color: Color(0xFF111111),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Perks and Beyond',
+                          style: GoogleFonts.manrope(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                            color: Colors.white,
                           ),
                         ),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.4),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          "assets/images/one_50.png",
+                          height: 12,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '1,000',
+                          style: GoogleFonts.manrope(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 10,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                Align(
+                  alignment: Alignment(0, -0.63),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      "Get the New Apple PC &\nEarn 1,000 Coins",
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.baloo2(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w600,
                       ),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment(0, 0.67),
+                  child: Image.asset(
+                    "assets/images/laptop.png",
+                    width: 230,
+                  ),
+                ),
+                Align(
+                  alignment: Alignment(0, 0.77),
+                  child: Container(
+                    height: 50,
+                    width: 300,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(40),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.25),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: Text(
+                        "CLAIM NOW",
+                        style: GoogleFonts.manrope(
+                          color: Colors.black,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment(0, 0.92),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _buildDot(true),
+                      const SizedBox(width: 8),
+                      _buildDot(false),
+                      const SizedBox(width: 8),
+                      _buildDot(false),
                     ],
                   ),
                 ),
+
               ],
             ),
           ),
-          SizedBox(height: 16),
+          SizedBox(height: 20),
           Container(
-            height: 200,
+            height: 190,
 
             child: Stack(
               children: [
                 Row(
                   children: [
-                    Expanded(
-                      child: Container(
-                        height: 200,
-                        child: Stack(
-                          children: [
-                            Positioned.fill(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(16),
-                                  topRight: Radius.circular(16),
-                                  bottomLeft: Radius.circular(16),
-                                ),
-                                child: Image.asset(
-                                  "assets/images/laptop.png",
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 10,
-                              left: 10,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black,
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Image.asset(
-                                      "assets/images/one_50.png",
-                                      height: 12,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      '1,000',
-                                      style: GoogleFonts.manrope(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 10,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Container(
-                        height: 200,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 20,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Color(0xFFF0CFFC),
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(16),
-                            bottomRight: Radius.circular(16),
-                          ),
-                        ),
 
-                        child: Column(
-                          children: [
-                            Text(
-                              "Get the new apple PC for \$50 and earn 10 points cashback",
-                              style: GoogleFonts.baloo2(
-                                color: Colors.black,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                    Expanded(child: Container(
+                      height: 170,
+
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Enjoy Amazing Deals",
+                            style: GoogleFonts.manrope(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 8,
+                              color: Color(0xFFA5A5A5),
+                            ),),
+                          SizedBox(height: 6),
+                          Text("Get 20% OFF",
+                            style: GoogleFonts.baloo2(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: Colors.black,
+                            ),),
+                          // SizedBox(height: 10),
+                          Text("Jotform for 1 year \nsubscription",
+                              style: GoogleFonts.manrope(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 10,
+                                color: Color(0xFF5F5F5F),
+                              )),
+                          SizedBox(height: 6),
+                          Text("Offer lasts only for 1 year",
+                              style: GoogleFonts.manrope(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 10,
+                                color: Color(0xFF9013FE),
+                              )),
+                          SizedBox(height: 10),
+                          FlowvaButton.subButton(
+                            name: "Subscribe"
+                          )
+                        ],
+                      ),
+                    )),
+                    SizedBox(width: 5,),
+                    Expanded(
+                      child: Container(
+                        height: 170,
+                        padding: EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Container(
+                          height: 170,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 20,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF0CFFC),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+
+                          child: Image.asset("assets/images/jotform.png"),
                         ),
                       ),
                     ),
                   ],
                 ),
-
+                Align(
+                    alignment: Alignment(0, -0.75),
+                    child: Container(
+                      width: 20,
+                      height: 40,
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(50)),)
+                ),
+                Align(
+                  alignment: Alignment(0, 0.35),
+                  child: Container(
+                    width: 20,
+                    height: 40,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(50)),)
+                ),
               ],
             ),
           ),
-          SizedBox(height: 16),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: List.generate(
+              3, // number of indicators
+                  (index) => GestureDetector(
+                onTap: () {
+                  _scrollController.animateToPage(
+                    index,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                  );
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  width: 16,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: index == currentPage
+                        ? Color(0xFF400387)
+                        : Color(0xFF400387).withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
         ],
       ),
     );
   }
-
+  Widget _buildDot(bool isActive) {
+    return Container(
+      width: 10,
+      height: 10,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: isActive ? Colors.white : Colors.white.withOpacity(0.4),
+      ),
+    );
+  }
   Widget _buildToolIcon(Widget asset, double left) {
     return Positioned(
       left: left,

@@ -1,8 +1,8 @@
 import 'package:flowva/features/common/app_enum.dart';
 import 'package:flowva/features/common/flowva_button.dart';
-import 'package:flowva/features/onbaording/data/bloc/auth_cubit.dart';
-import 'package:flowva/features/onbaording/widget/first_screen.dart';
+import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
 import 'package:flowva/features/onbaording/widget/second_screen.dart';
+import 'package:flowva/features/onbaording/widget/first_screen.dart';
 import 'package:flowva/features/onbaording/widget/third_screen.dart';
 import 'package:flowva/features/onboarding2/onbaord_second_stage.dart';
 import 'package:flowva/features/onboarding2/widget/login_bottom_sheet.dart';
@@ -27,11 +27,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
   final _pass = TextEditingController();
   int currentPage = 0;
   bool _isTapped = false;
-  late AuthCubit authCubit;
+  late UserCubit userCubit;
 
   @override
   void initState() {
-    authCubit = AuthCubit();
+    userCubit = UserCubit();
     super.initState();
   }
 
@@ -45,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
         child: Column(
           children: [
             // SizedBox(height: 20),
-            Expanded(
+            Flexible(
               child: PageView(
                 controller: _pageController,
                 onPageChanged: (index) {
@@ -53,7 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
                     currentPage = index;
                   });
                 },
-                children: [FirstScreenScreen(), SecondScreen(), ThirdScreen()],
+                children: [FirstScreen(), SecondScreen(), ThirdScreen()],
               ),
             ),
             // SizedBox(height: 20),
@@ -87,16 +87,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
               ),
             ),
             SizedBox(height: 20),
-            BlocListener<AuthCubit, AuthState>(
-              bloc: authCubit,
+            BlocListener<UserCubit, UserState>(
+              bloc: userCubit,
               listener: (context, state) {
                 print(state);
-                if (state is AuthLoading) {
+                if (state is UserLoading) {
                   print(state);
                   setState(() {
                     isSending.value=true;
                   });
-                } else if (state is AuthSuccess) {
+                } else if (state is UserSuccess) {
                   setState(() {
                     isSending.value=false;
                   });
@@ -109,7 +109,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
                   );
                   Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(
-                        builder: (context) => OnbaordSecondStage(),
+                        builder: (context) => OnbaordSecondStage(
+                            data: {'email':_email,'pass':_pass}),
                       ),
                           (ctx) => false);
                   // Navigator.push(
@@ -118,7 +119,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
                   //     builder: (context) => OnbaordSecondStage(),
                   //   ),
                   // ).then((v) {});
-                } else if (state is AuthFailure) {}
+                }
+                if (state is UserFailure) {}
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -149,12 +151,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
                                 //   //   LoginRequested(_email.text, _pass.text),
                                 //   // );
                                 // }
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => OnbaordSecondStage(),
-                                  ),
-                                ).then((v) {});
+                                if (_formkey.currentState!.validate()) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          OnbaordSecondStage(data: {'email':_email.text,'pass':_pass.text},),
+                                    ),
+                                  ).then((v) {});
+                                }
                               },
                               formkey: _formkey,
                               email: _email,

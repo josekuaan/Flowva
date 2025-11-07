@@ -3,6 +3,7 @@ import 'package:flowva/features/dashboard/earn/presentation/pages/earn_screen.da
 import 'package:flowva/features/dashboard/home/home_page.dart';
 import 'package:flowva/features/dashboard/library/presentation/pages/library.dart';
 import 'package:flowva/features/dashboard/profile/presentation/pages/profile_page.dart';
+import 'package:flowva/features/dashboard/quest/quest.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -21,8 +22,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _onWillPop,
-      child: Scaffold(
-        body: Center(child: <Widget>[FlowvaHomePage(),DiscoverScreen(),LibraryScreen(),RewardScreen()].elementAt(currentIndex)),
+      child: Scaffold(//,DiscoverScreen(),LibraryScreen(),
+        body: Center(child: <Widget>[FlowvaHomePage(),QuestPage(),RewardScreen()].elementAt(currentIndex)),
 
         bottomNavigationBar: Container(
           decoration: BoxDecoration(

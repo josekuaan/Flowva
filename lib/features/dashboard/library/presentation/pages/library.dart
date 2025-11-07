@@ -183,82 +183,54 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   borderRadius: BorderRadius.circular(50),
                   border: Border.all(width: 0.2, color: Colors.black54),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      shrinkWrap: true,
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      itemCount: tabs.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 4),
-                      itemBuilder: (context, index) {
-                        final isSelected = selectedIndex == index;
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() => selectedIndex = index);
-                            _pageController.jumpToPage(index);
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  itemCount: tabs.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 4),
+                  itemBuilder: (context, index) {
+                    final isSelected = selectedIndex == index;
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() => selectedIndex = index);
+                        _pageController.jumpToPage(index);
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
 
-                            // margin: const EdgeInsets.symmetric(horizontal: 4),
-                            width: 120,
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            decoration: BoxDecoration(
-                              image: isSelected
-                                  ? DecorationImage(
-                                      image: AssetImage(
-                                        "assets/images/t_button.png",
-                                      ),
-                                      fit: BoxFit.cover,
-                                    )
-                                  : null,
-                              borderRadius: BorderRadius.circular(40),
-                              // boxShadow: isSelected
-                              //     ? [
-                              //   BoxShadow(
-                              //     color: Colors.black.withOpacity(0.08),
-                              //     blurRadius: 6,
-                              //     offset: const Offset(0, 2),
-                              //   )
-                              // ]
-                              //     : [],
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                if (tabs[index] == "Subscriptions")
-                                  Stack(
-                                    clipBehavior: Clip.none,
-                                    children: [
-                                      Text(
-                                        "Subscriptions",
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected
-                                              ? Colors.black
-                                              : Colors.black87,
-                                        ),
-                                      ),
-                                      Positioned(
-                                        top: -4,
-                                        right: -2,
-                                        child: Container(
-                                          width: 6,
-                                          height: 6,
-                                          decoration: const BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.red,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                else
+                        // margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: 120,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          image: isSelected
+                              ? DecorationImage(
+                                  image: AssetImage(
+                                    "assets/images/t_button.png",
+                                  ),
+                                  fit: BoxFit.cover,
+                                )
+                              : null,
+                          borderRadius: BorderRadius.circular(40),
+                          // boxShadow: isSelected
+                          //     ? [
+                          //   BoxShadow(
+                          //     color: Colors.black.withOpacity(0.08),
+                          //     blurRadius: 6,
+                          //     offset: const Offset(0, 2),
+                          //   )
+                          // ]
+                          //     : [],
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (tabs[index] == "Subscriptions")
+                              Stack(
+                                clipBehavior: Clip.none,
+                                children: [
                                   Text(
-                                    tabs[index],
+                                    "Subscriptions",
                                     style: GoogleFonts.manrope(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -267,13 +239,36 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                           : Colors.black87,
                                     ),
                                   ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+                                  Positioned(
+                                    top: -4,
+                                    right: -2,
+                                    child: Container(
+                                      width: 6,
+                                      height: 6,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            else
+                              Text(
+                                tabs[index],
+                                style: GoogleFonts.manrope(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: isSelected
+                                      ? Colors.black
+                                      : Colors.black87,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
 
@@ -770,39 +765,7 @@ Widget _buildStackCard(BuildContext ctx, String title, List<String> icons) {
                 icon: HugeIcon(icon: HugeIcons.strokeRoundedArrowRight02,color: Colors.white,size: 15,),
                 apply: (){}
               ),
-              // Container(
-              //   width: double.infinity,
-              //   padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              //   decoration: BoxDecoration(
-              //     borderRadius: BorderRadius.circular(30),
-              //     gradient: const LinearGradient(
-              //       colors: [Colors.black87, Colors.black54],
-              //       begin: Alignment.topLeft,
-              //       end: Alignment.bottomRight,
-              //     ),
-              //     boxShadow: [
-              //       BoxShadow(
-              //         color: Colors.black.withOpacity(0.15),
-              //         blurRadius: 6,
-              //         offset: const Offset(0, 3),
-              //       ),
-              //     ],
-              //   ),
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.center,
-              //     children: const [
-              //       Text(
-              //         "View Stack",
-              //         style: TextStyle(
-              //           color: Colors.white,
-              //           fontWeight: FontWeight.w600,
-              //         ),
-              //       ),
-              //       SizedBox(width: 4),
-              //       Icon(Icons.arrow_forward, color: Colors.white, size: 18),
-              //     ],
-              //   ),
-              // ),
+
             ],
           ),
         ),
@@ -845,7 +808,7 @@ class _AppCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 10),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.asset(image, height: 90, width: 91),
+              child: Image.asset(image, height: 80, width: 91),
             ),
           ),
 

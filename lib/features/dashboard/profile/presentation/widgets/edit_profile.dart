@@ -1,5 +1,9 @@
 import 'package:flowva/features/dashboard/profile/presentation/widgets/edit_avatar.dart';
+import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
+import 'package:flowva/features/onbaording/data/model/user_profile.dart';
+import 'package:flowva/features/onboarding2/data/convert_asset_file.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -9,53 +13,52 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'edit_name.dart';
 
 class EditProfilePage extends StatefulWidget {
-  EditProfilePage( {super.key,this.avatarIndex});
-int?avatarIndex;
+  EditProfilePage({super.key, this.userProfile});
+
+  UserProfile? userProfile;
+
   @override
   State<EditProfilePage> createState() => _EditProfilePageState();
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
+  ValueNotifier<bool> isSending = ValueNotifier(false);
   int? selectedAvatar;
+  late UserCubit userCubit;
+
   final supabase = Supabase.instance.client;
-  final avatars = [
-    "assets/avatar/1.png",
-    "assets/avatar/2.png",
-    "assets/avatar/3.png",
-    "assets/avatar/4.png",
-    "assets/avatar/5.png",
-    "assets/avatar/6.png",
-    "assets/avatar/7.png",
-    "assets/avatar/8.png",
-    "assets/avatar/9.png",
-    "assets/avatar/10.png",
-    "assets/avatar/11.png",
-    "assets/avatar/12.png",
-    "assets/avatar/13.png",
-    "assets/avatar/14.png",
-    "assets/avatar/15.png",
-  ];
+
   final ImagePicker _picker = ImagePicker();
   String? pickedImage;
 
   pickImage(ImageSource imageSource) async {
-
     try {
       final XFile? pickedFile = await _picker.pickImage(source: imageSource);
-final imageBytes=await pickedFile!.readAsBytes();
-    final  userid= supabase.auth.currentUser!.id;
-      supabase.storage.from('profile').updateBinary('$userid/profile', imageBytes);
+      final imageBytes = await pickedFile!.readAsBytes();
+      // final userid = supabase.auth.currentUser!.id;
+      // supabase.storage
+      //     .from('profile')
+      //     .updateBinary('$userid/profile', imageBytes);
 
-      print(userid);
       setState(() {
         pickedImage = pickedFile.path;
       });
+
+      userCubit.uploadProfileImage(
+          await assetToFile(pickedFile.path));
     } catch (e) {
       print(e);
       setState(() {
         // _pickImageError = e;
       });
     }
+  }
+
+  @override
+  void initState() {
+    userCubit = UserCubit();
+    // userCubit.fetchUserProfile();
+    super.initState();
   }
 
   @override
@@ -79,199 +82,238 @@ final imageBytes=await pickedFile!.readAsBytes();
         ),
         centerTitle: true,
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        children: [
-          const SizedBox(height: 10),
+      body: BlocListener<UserCubit, UserState>(
+        bloc: userCubit,
+        listener: (context, state) {
+          if (state is UploadLoading) {
+            isSending.value = true;
+          }
+          if (state is Updating) {
+            isSending.value = true;
+          }
+          if (state is UploadSuccess) {
+            userCubit.updateProfile(UserProfile(profilePic: state.imageUrl));
+          }
+          if (state is UserSuccess) {
+            isSending.value = false;
+            setState(() {
+              widget.userProfile!.profilePic = state.userProfile!.profilePic;
+              widget.userProfile!.fullName = state.userProfile!.fullName;
+            });
+            Navigator.pop(context);
+          }
+        },
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          children: [
+            const SizedBox(height: 10),
 
-          // Profile Avatar
-          Center(
-            child: Stack(
-              children: [
-                selectedAvatar != null ||widget.avatarIndex!=null
-                    ? Container(
-                        height: 120,
-                        width: 120,
-                        decoration: BoxDecoration(
-                          // shape: BoxShape.circle,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        // clipBehavior: Clip.hardEdge,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(100),
-                          child: Image.asset(
-                            "assets/avatar/${widget.avatarIndex??selectedAvatar!}.png",
+            // Profile Avatar
+            Center(
+              child: Stack(
+                children: [
+                  widget.userProfile != null
+                      ? Container(
+                          height: 120,
+                          width: 120,
+                          decoration: BoxDecoration(
+                            // shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          clipBehavior: Clip.hardEdge,
+                          child: Image.network(
+                            widget.userProfile!.profilePic!,
                             fit: BoxFit.cover,
                           ),
+                        )
+                      : selectedAvatar != null
+                      ? Container(
+                          height: 120,
+                          width: 120,
+                          decoration: BoxDecoration(
+                            // shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          // clipBehavior: Clip.hardEdge,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: Image.asset(
+                              "assets/avatar/${selectedAvatar}.png",
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        )
+                      : pickedImage != null
+                      ? Container(
+                          height: 120,
+                          width: 120,
+                          decoration: BoxDecoration(
+                            // shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          clipBehavior: Clip.hardEdge,
+                          child: Image.asset(pickedImage!, fit: BoxFit.cover),
+                        )
+                      : Container(
+                          height: 120,
+                          width: 120,
+                          padding: EdgeInsets.all(30),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.08),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: HugeIcon(
+                            icon: HugeIcons.strokeRoundedUser03,
+                            strokeWidth: 1.2,
+                            size: 18,
+                          ),
                         ),
-                      )
-                    : pickedImage != null
-                    ? Container(
-                  height: 120,
-                  width: 120,
-                  decoration: BoxDecoration(
-                    // shape: BoxShape.circle,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  clipBehavior: Clip.hardEdge,
-                  child:Image.asset(pickedImage!,fit: BoxFit.cover),
-                )
-                    : Container(
-                        height: 120,
-                        width: 120,
-                        padding: EdgeInsets.all(30),
-                        decoration: BoxDecoration(
+
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    child: GestureDetector(
+                      onTap: () => setState(() {
+                        selectedAvatar = null;
+                        pickedImage = null;
+                      }),
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: const BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
-                              blurRadius: 8,
-                              offset: const Offset(0, 4),
+                              color: Colors.black12,
+                              blurRadius: 3,
+                              offset: Offset(0, 2),
                             ),
                           ],
                         ),
-                        child: HugeIcon(
-                          icon: HugeIcons.strokeRoundedUser03,
-                          strokeWidth: 1.2,
+                        child: const Icon(
+                          Icons.close,
                           size: 18,
+                          color: Colors.black,
                         ),
                       ),
-                // Container(
-                //   width: 120,
-                //   height: 120,
-                //   decoration: const BoxDecoration(
-                //     shape: BoxShape.circle,
-                //     color: Color(0xFFF1ECFB),
-                //   ),
-                //   child: CircleAvatar(
-                //     radius: 50,
-                //     backgroundColor: Colors.transparent,
-                //     backgroundImage: AssetImage('assets/avatar/Avatar2.png'),
-                //   ),
-                // ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  child: GestureDetector(
-                    onTap: () => setState(() {
-                      selectedAvatar = null;
-                      pickedImage = null;
-                      widget.avatarIndex=null;
-                    }),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 3,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        size: 18,
-                        color: Colors.black,
-                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            // Camera / Gallery / Avatar options
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                buildOption(
+                  context,
+                  SvgPicture.asset("assets/images/camera-01.svg"),
+                  "Camera",
+                  apply: () {
+                    pickImage(ImageSource.camera);
+                  },
+                ),
+                buildOption(
+                  context,
+                  SvgPicture.asset("assets/images/gallery.svg"),
+                  "Gallery",
+                  apply: () {
+                    pickImage(ImageSource.gallery);
+                  },
+                ),
+                buildOption(
+                  context,
+                  HugeIcon(icon: HugeIcons.strokeRoundedNerd),
+                  "Avatar",
+                  name: 'avatar',
+                  apply: () => showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    barrierColor: Colors.transparent,
+                    backgroundColor: Colors.transparent,
+                    // important for blur
+                    builder: (_) => EditAvatarWidget(
+                      apply: (val) async {
+                        setState(() {
+                          selectedAvatar = val['selectedAvatar'] + 1;
+                        });
+                        userCubit.uploadProfileImage(
+                          await assetToFile(val['avatarString']),
+                        );
+                      },
+                      selectedAvatar: selectedAvatar,
+                      isSending: isSending,
                     ),
                   ),
                 ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 25),
+            const SizedBox(height: 30),
 
-          // Camera / Gallery / Avatar options
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              buildOption(
-                context,
-                SvgPicture.asset("assets/images/camera-01.svg"),
-                "Camera",
-                apply: () {
-                  pickImage(ImageSource.camera);
-                },
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 10,
               ),
-              buildOption(
-                context,
-                SvgPicture.asset("assets/images/gallery.svg"),
-                "Gallery",
-                apply: () {
-                  pickImage(ImageSource.gallery);
-                },
+              child: Text(
+                "Basic Details",
+                style: GoogleFonts.manrope(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF767676),
+                ),
               ),
-              buildOption(
-                context,
-                HugeIcon(icon: HugeIcons.strokeRoundedNerd),
-                "Avatar",
-                name: 'avatar',
-                apply: () => showModalBottomSheet(
+            ),
+
+            buildDetailTile(
+              context,
+              apply: () {
+                showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
                   barrierColor: Colors.transparent,
                   backgroundColor: Colors.transparent,
                   // important for blur
-                  builder: (_) => EditAvatarWidget(
-                    apply: (val) {
-                      setState(() {
-                        selectedAvatar = val+1;
-                       widget. avatarIndex=null;
-                      });
+                  builder: (_) => EditNameWidget(
+                    apply: (val) async {
+                      userCubit.updateProfile(UserProfile(fullName: val['name']));
                     },
-                    selectedAvatar: selectedAvatar,
-                    avatars: avatars,
+                    isSending: isSending,
                   ),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 30),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-            child: Text(
-              "Basic Details",
-              style: GoogleFonts.manrope(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF767676),
-              ),
+                );
+              },
+              "Full name",
+              widget.userProfile!.fullName ?? 'N/A',
+              true,
             ),
-          ),
-
-          buildDetailTile(
-            context,
-            apply: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                barrierColor: Colors.transparent,
-                backgroundColor: Colors.transparent,
-                // important for blur
-                builder: (_) => EditNameWidget(),
-              );
-            },
-            "Full name",
-            "James Martins",
-            true,
-          ),
-          buildDetailTile(context, apply: () {}, "Username", "Jay", true),
-          buildDetailTile(
-            context,
-            apply: () {},
-            "Email Address",
-            "phantombliss7@gmail.com",
-            false,
-          ),
-        ],
+            buildDetailTile(
+              context,
+              apply: () {},
+              "Username",
+              widget.userProfile!.name ?? 'N/A',
+              true,
+            ),
+            buildDetailTile(
+              context,
+              apply: () {},
+              "Email Address",
+              widget.userProfile!.email ?? 'N/A',
+              false,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -6,11 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'features/app.dart';
-import 'features/onbaording/data/bloc/auth_cubit.dart';
+import 'features/onbaording/data/bloc/user_cubit.dart';
 
-void main()async {
-
-
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // try {
   //   await dotenv.load(fileName: ".env"); // Load environment variables
@@ -19,8 +17,9 @@ void main()async {
   //   throw Exception('Error loading .env file: $e'); // Print error if any
   // }
   await Supabase.initialize(
-    url: "https://kjdgnwokoxaxwfpvpyru.supabase.co",
-    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqZGdud29rb3hheHdmcHZweXJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzUxMzc1MTEsImV4cCI6MjA1MDcxMzUxMX0.RKVdjI7ZAbmKCFGwGyWqFweyqVBp4mQly6OtphHknqg",
+    // url: "https://kjdgnwokoxaxwfpvpyru.supabase.co",
+    url: "https://urdebuxbzqiwqgyzrrmy.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVyZGVidXhienFpd3FneXpycm15Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA0NDgzMzEsImV4cCI6MjA3NjAyNDMzMX0.sX0a4xtEfHAHeSSCReY-9JUGrHxZwYLe0nYKsbTdRpE",
   );
   await SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]);
@@ -40,8 +39,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
 
       ),
-      home: BlocProvider(
-          create: (_) => AuthCubit(),
+      home: MultiBlocProvider(
+        providers: [
+
+          BlocProvider.value(value:UserCubit())
+        ],
         child: const App()
       ),
       debugShowCheckedModeBanner: false,

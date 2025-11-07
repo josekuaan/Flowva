@@ -1,20 +1,22 @@
 import 'dart:ui';
 
+import 'package:flowva/features/common/app_enum.dart';
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class EditNameWidget extends StatefulWidget {
-  EditNameWidget({super.key});
-
+  EditNameWidget({super.key, required  this.apply,required this.isSending});
+  Function(Map<String,dynamic>data) apply;
+  ValueNotifier<bool> isSending= ValueNotifier(false);
   @override
   State<EditNameWidget> createState() => _EditNameWidgetState();
 }
 
 class _EditNameWidgetState extends State<EditNameWidget> {
-  final passWord = TextEditingController();
-  final cp = TextEditingController();
+  final name = TextEditingController();
+
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +108,7 @@ class _EditNameWidgetState extends State<EditNameWidget> {
 
 
                             TextField(
-                              controller: cp,
+                              controller: name,
                               keyboardType: TextInputType.numberWithOptions(
                                 decimal: true,
                               ),
@@ -148,9 +150,19 @@ class _EditNameWidgetState extends State<EditNameWidget> {
                     SizedBox(height: 20),
                     SizedBox(
                       width: double.infinity,
-                      child: FlowvaButton.blueButton(
-                        name: "Save",
-                        apply: () {},
+                      child: ValueListenableBuilder(
+                        valueListenable: widget.isSending,
+
+                        builder: (context, val, _) {
+                          print(val);
+                          return FlowvaButton.blueButton(
+                            buttonState: val
+                                ? AppButtonState.loading
+                                : AppButtonState.idle,
+                            name: "Save",
+                            apply: ()=>name.text.isNotEmpty?widget.apply({"name":name.text,}):null,
+                          );
+                        },
                       ),
                     ),
                     const SizedBox(height: 16),

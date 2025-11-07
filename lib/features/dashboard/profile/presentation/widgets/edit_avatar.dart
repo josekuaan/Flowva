@@ -1,22 +1,40 @@
 import 'dart:ui';
 
+import 'package:flowva/features/common/app_enum.dart';
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class EditAvatarWidget extends StatefulWidget {
-  EditAvatarWidget({super.key, required  this.apply,required this.selectedAvatar, required  this.avatars});
-  List<String>avatars=[];
+  EditAvatarWidget({super.key, required  this.apply,required this.selectedAvatar,required this.isSending});
+
   int? selectedAvatar;
-  Function(int) apply;
+  Function(Map<String,dynamic>data) apply;
+  ValueNotifier<bool> isSending= ValueNotifier(false);
   @override
   State<EditAvatarWidget> createState() => _EditAvatarWidgetState();
 }
 
 class _EditAvatarWidgetState extends State<EditAvatarWidget> {
 
-
+  final avatars = [
+    "assets/avatar/1.png",
+    "assets/avatar/2.png",
+    "assets/avatar/3.png",
+    "assets/avatar/4.png",
+    "assets/avatar/5.png",
+    "assets/avatar/6.png",
+    "assets/avatar/7.png",
+    "assets/avatar/8.png",
+    "assets/avatar/9.png",
+    "assets/avatar/10.png",
+    "assets/avatar/11.png",
+    "assets/avatar/12.png",
+    "assets/avatar/13.png",
+    "assets/avatar/14.png",
+    "assets/avatar/15.png",
+  ];
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -115,7 +133,7 @@ class _EditAvatarWidgetState extends State<EditAvatarWidget> {
                               child: GridView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
-                                itemCount: widget.avatars.length,
+                                itemCount: avatars.length,
                                 padding: EdgeInsets.symmetric(horizontal: 0,vertical: 0),
                                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 5,
@@ -153,7 +171,7 @@ class _EditAvatarWidgetState extends State<EditAvatarWidget> {
                                       child: ClipRRect(
                                         borderRadius: BorderRadius.circular(12),
                                         child: Image.asset(
-                                         widget. avatars[index],
+                                          avatars[index],
                                           fit: BoxFit.cover,
 
                                         ),
@@ -172,13 +190,21 @@ class _EditAvatarWidgetState extends State<EditAvatarWidget> {
                     SizedBox(height: 20),
                     SizedBox(
                       width: double.infinity,
-                      child: FlowvaButton.blueButton(
-                        name: "Save",
-                        apply: (){
-                          widget.selectedAvatar!=null?widget.apply(widget.selectedAvatar!):null;
-                          Navigator.pop(context);
-                        }
+                      child:ValueListenableBuilder(
+                        valueListenable: widget.isSending,
+
+                        builder: (context, val, _) {
+                          print(val);
+                          return FlowvaButton.blueButton(
+                            buttonState: val
+                                ? AppButtonState.loading
+                                : AppButtonState.idle,
+                            name: "Save",
+                            apply: ()=>widget. selectedAvatar!=null?widget.apply({"selectedAvatar":widget. selectedAvatar,"avatarString":avatars[widget.selectedAvatar!]}):null,
+                          );
+                        },
                       ),
+
                     ),
                     const SizedBox(height: 16),
                   ],

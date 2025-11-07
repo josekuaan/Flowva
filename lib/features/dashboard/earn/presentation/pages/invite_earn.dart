@@ -1,10 +1,14 @@
 import 'package:flowva/features/common/flowva_button.dart';
+import 'package:flowva/features/dashboard/earn/data/models/mission_res.dart';
 import 'package:flowva/features/dashboard/earn/presentation/pages/referral_history_page.dart';
+import 'package:flowva/features/dashboard/earn/presentation/widgets/mission_tile_widget.dart';
 import 'package:flowva/features/dashboard/earn/presentation/widgets/social_media_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
+
+import 'jackpot_page.dart';
 
 class InviteAndEarnPage extends StatefulWidget {
    InviteAndEarnPage({super.key});
@@ -15,12 +19,41 @@ class InviteAndEarnPage extends StatefulWidget {
 
 class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
   Duration timeLeft = Duration(days: 00, hours: 24, minutes: 13, seconds: 13);
-
+  final List<MissionResponse> missions = [
+    MissionResponse(
+      id: 'watch',
+      title: 'Invite 10 users',
+      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
+      reward: '50',
+      bTitle: 'Claim',
+      progress: 0.0,
+      completed: true,
+    ),
+    MissionResponse(
+      id: 'download',
+      title: 'Invite 20 users total',
+      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
+      reward: '100',
+      bTitle: 'Claim',
+      progress: 0 / 1,
+      completed: false,
+    ),
+    MissionResponse(
+      id: 'stars',
+      title: 'Invite 30 users total',
+      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
+      reward: '100',
+      progress: 0 / 1,
+      bTitle: 'Claim',
+      completed: false,
+    ),
+  ];
   final tabs = ["Casual", "Professional", "Pitch"];
 
   bool isSelected2 = true;
 
   int? selectedIndex2;
+
 
   @override
   Widget build(BuildContext context) {
@@ -223,6 +256,48 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
 
                   /// --- Mission Card
                   _buildMissionCard(),
+                  const SizedBox(height: 20),
+                  Container(
+                    padding: const EdgeInsets.only(left: 15, top: 2, right: 2, bottom: 2),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFFEF8FA),
+                      borderRadius: BorderRadius.circular(16),
+
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("Referral Goal Board",
+                          style: GoogleFonts.baloo2(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
+                          ),),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Image.asset("assets/images/vertical_progress2.png",fit:BoxFit.cover,),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                children: missions.map((m) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 14),
+                                    child: MissionTile(
+                                      mission: m,
+                                      onClaim: () {
+                                        // _claimMission(idx);
+                                      },
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 20),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -719,7 +794,7 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (ctx)=>JackpotScreen())),
                   child: Container(
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -1027,4 +1102,54 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
   }
 }
 
+class _Mission {
+  final String id;
+  final String title;
+  Widget rightIcon;
+  final String reward;
+  final String bTitle;
+  final double progress;
+  final bool completed;
 
+  _Mission({
+    required this.id,
+    required this.title,
+    required this.rightIcon,
+    required this.reward,
+    required this.bTitle,
+    required this.progress,
+    required this.completed,
+  });
+
+  Widget get icon {
+    switch (id) {
+      case 'watch':
+        return Image.asset("assets/images/play.png", height: 28);
+      case 'download':
+        return Image.asset("assets/images/qr.png", height: 28);
+      case 'stars':
+        return Image.asset("assets/images/thumb_stars.png", height: 28);
+      default:
+        return Container();
+    }
+  }
+
+  _Mission copyWith({bool? completed}) {
+    return _Mission(
+      id: id,
+      title: title,
+      rightIcon: rightIcon,
+      reward: reward,
+      bTitle: bTitle,
+      progress:progress ,
+      completed: completed ?? this.completed,
+    );
+  }
+}
+String _progressTextFromValue(double progress) {
+  // simple mapping for demo: 0 -> 0/1, 1/3 -> 1/3, etc.
+  if (progress == 0.0) return '0/1';
+  if ((progress - 1 / 3).abs() < 0.01) return '1/3';
+  // fallback
+  return '${(progress * 1).round()}/${1}';
+}

@@ -5,6 +5,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flowva/features/onboarding2/progress_step.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_confetti/flutter_confetti.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RewardWidget extends StatefulWidget {
@@ -15,37 +16,18 @@ class RewardWidget extends StatefulWidget {
 }
 
 class _RewardWidgetState extends State<RewardWidget> {
-  late ConfettiController _controllerTopCenter;
-  late ConfettiController _controllerBottomLeft;
-  late ConfettiController _controllerBottomRight;
+
 
   @override
   void initState() {
     super.initState();
 
-    _controllerBottomRight = ConfettiController(
-      duration: const Duration(seconds: 5),
-    );
-    _controllerBottomLeft = ConfettiController(
-      duration: const Duration(seconds: 5),
-    );
 
-    _controllerBottomLeft.play();
-    _controllerBottomRight.play();
-
-    _controllerTopCenter = ConfettiController(
-      duration: const Duration(seconds: 5),
-    );
-    // Play only top confetti on dialog open
-    Future.delayed(Duration(seconds: 3));
-    _controllerTopCenter.play();
   }
 
   @override
   void dispose() {
-    _controllerTopCenter.dispose();
-    _controllerBottomRight.dispose();
-    _controllerBottomLeft.dispose();
+
     super.dispose();
   }
 
@@ -67,8 +49,9 @@ class _RewardWidgetState extends State<RewardWidget> {
           ),
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.all(10),
-          child: Stack(
-            alignment: Alignment.topCenter,
+          child: Column(
+            // alignment: Alignment.topCenter,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.only(left: 10, right: 10, top: 20),
@@ -138,74 +121,20 @@ class _RewardWidgetState extends State<RewardWidget> {
                 ),
               ),
 
-              // TOP CENTER Confetti – appears over dialog, blasts downward
-              Positioned(
-                top: 0,
-                child: ConfettiWidget(
-                  confettiController: _controllerTopCenter,
-                  // blastDirectionality: BlastDirectionality.explosive,
-                  blastDirection: pi / 2,
-                  // Downward
-                  maxBlastForce: 10,
-                  minBlastForce: 5,
-                  emissionFrequency: 0.05,
-                  numberOfParticles: 20,
-                  gravity: 0.3,
-                ),
-              ),
 
-              // BOTTOM LEFT Confetti – upward diagonal
-              Positioned(
-                bottom: 0,
-                left: 0,
-                child: ConfettiWidget(
-                  confettiController: _controllerBottomRight,
-                  blastDirection: -pi / 4,
-                  // Diagonal up-right
-                  // blastDirectionality: BlastDirectionality.explosive,
-                  createParticlePath: (size) {
-                    final path = Path();
-                    path.addOval(
-                      Rect.fromCircle(center: Offset.zero, radius: 10),
-                    );
-
-                    return path;
-                  },
-                  emissionFrequency: 0.05,
-                  numberOfParticles: 20,
-                  maxBlastForce: 100,
-                  minBlastForce: 10,
-                  gravity: 0.3,
-                ),
-              ),
-
-              // BOTTOM CENTER Confetti – straight upward
-              Positioned(
-                bottom: 0,
-                child: ConfettiWidget(
-                  confettiController: _controllerBottomRight,
-                  blastDirection: -3 * pi / 4,
-                  // Straight upward
-                  // blastDirectionality: BlastDirectionality.explosive,
-                  createParticlePath: (size) {
-                    final path = Path();
-                    path.addOval(
-                      Rect.fromCircle(center: Offset.zero, radius: 10),
-                    );
-
-                    return path;
-                  },
-                  emissionFrequency: 0.05,
-                  numberOfParticles: 20,
-                  maxBlastForce: 50,
-                  minBlastForce: 10,
-                  gravity: 0.3,
-                ),
-              ),
             ],
           ),
         ),
-      ],
+
+
+
+
+    /// call the kill method to kill the confetti
+    /// controller.kill();
+
+
+    ],
     );
   }
+
 }
