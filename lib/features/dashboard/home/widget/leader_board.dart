@@ -18,38 +18,34 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final leaderboard = [
       {
         "rank": "🏆",
-        "name": "James Martins",
-        "role": "Design",
+        "name": "Jay",
         "points": "26,120",
-        "image": "assets/avatar/Avatar1.png",
+        "image": "assets/avatar/1.png",
       },
       {
         "rank": "🥈",
         "name": "John Wick",
-        "role": "Customer Support",
         "points": "15,160",
-        "image": "assets/avatar/Avatar2.png",
+        "image": "assets/avatar/2.png",
       },
       {
         "rank": "🥉",
         "name": "Hank Pym",
-        "role": "Virtual Assistant",
         "points": "15,160",
-        "image": "assets/avatar/Avatar3.png",
+        "image": "assets/avatar/3.png",
       },
       {
         "rank": "4",
         "name": "Diana Prince",
-        "role": "Content Creation",
         "points": "15,160",
-        "image": "assets/avatar/Avatar4.png",
+        "image": "assets/avatar/4.png",
       },
       {
         "rank": "8",
         "name": "Oliver Quin (You)",
         "role": "Development",
         "points": "15,160",
-        "image": "assets/avatar/Avatar5.png",
+        "image": "assets/avatar/5.png",
         "highlight": true,
       },
     ];
@@ -104,7 +100,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                             ),
                             clipBehavior: Clip.antiAlias,
                             child: Image.asset(
-                              'assets/avatar/Avatar1.png',
+                              'assets/avatar/1.png',
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -113,19 +109,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
                         const SizedBox(height: 10),
                         Text(
-                          "James Martins",
+                          "Jay",
                           style: GoogleFonts.manrope(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        Text(
-                          "Design",
-                          style: GoogleFonts.manrope(
-                            color: Color(0xFF767676),
-                            fontSize: 12,
-                          ),
-                        ),
+                        // Text(
+                        //   "Design",
+                        //   style: GoogleFonts.manrope(
+                        //     color: Color(0xFF767676),
+                        //     fontSize: 12,
+                        //   ),
+                        // ),
                         const SizedBox(height: 10),
 
                         // Coin + Points
@@ -192,19 +188,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                           const SizedBox(height: 14),
 
                           // Tab indicator
-                          Row(
-                            children: [
-                              Text(
-                                "Global",
-                                style: GoogleFonts.manrope(
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF9013FE),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Container(height: 2, width: 60, color: const Color(0xFF9013FE)),
                           const SizedBox(height: 16),
 
                           // List items

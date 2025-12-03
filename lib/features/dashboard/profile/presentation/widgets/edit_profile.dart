@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flowva/features/dashboard/profile/presentation/widgets/edit_avatar.dart';
 import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
 import 'package:flowva/features/onbaording/data/model/user_profile.dart';
@@ -45,7 +47,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       });
 
       userCubit.uploadProfileImage(
-          await assetToFile(pickedFile.path));
+          File(await assetToFile(pickedFile.path)));
     } catch (e) {
       print(e);
       setState(() {
@@ -56,8 +58,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   void initState() {
+
     userCubit = UserCubit();
-    // userCubit.fetchUserProfile();
+
     super.initState();
   }
 
@@ -70,7 +73,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.pop(context,true),
         ),
         title: Text(
           "Edit Profile",
@@ -94,11 +97,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
           if (state is UploadSuccess) {
             userCubit.updateProfile(UserProfile(profilePic: state.imageUrl));
           }
-          if (state is UserSuccess) {
+          if (state is UserProfileSuccess) {
             isSending.value = false;
             setState(() {
-              widget.userProfile!.profilePic = state.userProfile!.profilePic;
-              widget.userProfile!.fullName = state.userProfile!.fullName;
+              widget.userProfile!.profilePic = state.userProfile.profilePic;
+              widget.userProfile!.name = state.userProfile.name;
+              widget.userProfile!.bio = state.userProfile.bio;
             });
             Navigator.pop(context);
           }
@@ -248,8 +252,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         setState(() {
                           selectedAvatar = val['selectedAvatar'] + 1;
                         });
-                        userCubit.uploadProfileImage(
-                          await assetToFile(val['avatarString']),
+                        userCubit.uploadProfileImage(File(await assetToFile(val['avatarString']))
                         );
                       },
                       selectedAvatar: selectedAvatar,
@@ -270,46 +273,46 @@ class _EditProfilePageState extends State<EditProfilePage> {
               child: Text(
                 "Basic Details",
                 style: GoogleFonts.manrope(
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF767676),
                 ),
               ),
             ),
 
+
             buildDetailTile(
               context,
-              apply: () {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  barrierColor: Colors.transparent,
-                  backgroundColor: Colors.transparent,
-                  // important for blur
-                  builder: (_) => EditNameWidget(
-                    apply: (val) async {
-                      userCubit.updateProfile(UserProfile(fullName: val['name']));
-                    },
-                    isSending: isSending,
-                  ),
-                );
-              },
-              "Full name",
-              widget.userProfile!.fullName ?? 'N/A',
+              apply: () => showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                barrierColor: Colors.transparent,
+                backgroundColor: Colors.transparent,
+                // important for blur
+                builder: (_) => EditNameWidget(
+                  apply: (val) async {
+                    userCubit.updateProfile(UserProfile(name: val['name'],bio: val['bio']));
+                  },
+
+                  isSending: isSending,
+                ),
+              ),
+              "Name",
+              widget.userProfile!=null? widget.userProfile!.name! : 'N/A',
               true,
             ),
             buildDetailTile(
               context,
-              apply: () {},
-              "Username",
-              widget.userProfile!.name ?? 'N/A',
-              true,
+              apply: (){},
+              "Bio",
+              widget.userProfile!=null?widget.userProfile!.bio??'Say something about yourself..': "Say something about yourself..",
+              false,
             ),
             buildDetailTile(
               context,
               apply: () {},
               "Email Address",
-              widget.userProfile!.email ?? 'N/A',
+              widget.userProfile!=null? widget.userProfile!.email!: 'N/A',
               false,
             ),
           ],
@@ -377,7 +380,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   Text(
                     label,
                     style: GoogleFonts.manrope(
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF767676),
                     ),
@@ -386,7 +389,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   Text(
                     value,
                     style: GoogleFonts.manrope(
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                       color: active ? Color(0xFF191919) : Colors.grey,
                     ),

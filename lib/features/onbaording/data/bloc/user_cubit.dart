@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flowva/features/common/model/app_base_response.dart';
 import 'package:flowva/features/onbaording/data/model/user_profile.dart';
 import 'package:flowva/features/onbaording/data/signup_repository/signup_repository.dart';
 import 'package:flowva/features/onbaording/data/signup_repository/signup_repository_impl.dart';
@@ -16,17 +17,38 @@ class UserCubit extends Cubit<UserState> {
 
   final SignupRepository _signupRepository=sl<SignupRepository>();
   UserCubit() : super(UserInitial());
-  void signup({Map<String,dynamic>?data})async {
+  void signup({UserProfile? userProfile})async {
    emit(UserLoading());
 
-   final either  = await _signupRepository.signUp(data:data!);
+   final either  = await _signupRepository.signUp(userProfile:userProfile!);
    print(either);
    either.fold(
          (failure) => emit(UserFailure(failure.toString())),
-         (user) => emit(UserSuccess(userProfile: user)),
+         (user) => emit(UserSuccess( user)),
    );
- }
 
+ }
+  void signIn({UserProfile? userProfile})async {
+    emit(UserLoading());
+
+    final either  = await _signupRepository.signIn(userProfile:userProfile!);
+    print(either);
+    either.fold(
+          (failure) => emit(UserFailure(failure.toString())),
+          (user) => emit(UserSuccess( user)),
+    );
+  }
+  void forgotPassword({UserProfile? userProfile})async {
+    emit(UserLoading());
+
+    final either  = await _signupRepository.forgotPassword(userProfile:userProfile!);
+    print(either);
+    either.fold(
+          (failure) => emit(UserFailure(failure.toString())),
+          (user) => emit(UserSuccess( user)),
+    );
+
+  }
   void updateProfile(UserProfile any)async {
     emit(Updating());
 
@@ -34,7 +56,7 @@ class UserCubit extends Cubit<UserState> {
     print(either);
     either.fold(
           (failure) => emit(UserFailure(failure.toString())),
-          (user) => emit(UserSuccess(userProfile: user)),
+          (user) => emit(UserProfileSuccess( user)),
     );
   }
   void fetchUserProfile()async {
@@ -45,7 +67,7 @@ class UserCubit extends Cubit<UserState> {
     either.fold(
           (failure) => emit(UserFailure(failure.toString())),
           (user) {
-            emit(UserSuccess(userProfile: user));
+            emit(UserProfileSuccess( user));
 
           },
     );

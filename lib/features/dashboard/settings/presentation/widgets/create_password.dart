@@ -27,7 +27,7 @@ class _CreatePasswordWidgetState extends State<CreatePasswordWidget> {
           ),
         ),
         DraggableScrollableSheet(
-          initialChildSize: 0.42,
+          initialChildSize: 0.43,
           minChildSize: 0.3,
           maxChildSize: 0.9,
           builder: (ctx, scrollController) {

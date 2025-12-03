@@ -113,8 +113,10 @@
 //   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 // }
 
+import 'package:flowva/features/common/data/constants.dart';
 import 'package:flowva/features/dashboard/home/home_page.dart';
 import 'package:flowva/features/dashboard/nav_bar.dart';
+import 'package:flowva/features/login/presentation/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -138,9 +140,9 @@ class _StepProgressPageState extends State<StepProgressPage>  with TickerProvide
   final Set<int> completedSteps = {}; // Keep track of completed ones
 
   final List<Map<String, String>> steps = [
-    {"step": "1/3", "title": "We’re curating your tools"},
-    {"step": "2/3", "title": "Organizing your library"},
-    {"step": "3/3", "title": "Turning your interests into a custom \njourney..."},
+    {"step": "1/3", "title": "Preparing your missions"},
+    {"step": "2/3", "title": "Levelling up your next mission."},
+    {"step": "3/3", "title": "Your journey to rewards starts now."},
   ];
 
   @override
@@ -197,54 +199,21 @@ class _StepProgressPageState extends State<StepProgressPage>  with TickerProvide
     _controller.forward();
     // Add navigation after 7 seconds
 
-    Future.delayed(const Duration(seconds: 16), () {
+    Future.delayed(const Duration(seconds: 16), () async{
       if (mounted) {
-        Navigator.push(
-            context,
+        Navigator.of(context).pushAndRemoveUntil(
             PageTransition(
                 type: PageTransitionType.fade,
                 duration : Duration(milliseconds: 1500),
                 child: BottomNavBar()
-            ));
+            )
+            ,
+                (ctx) => false);
 
-        //
-        // Navigator.of(context).pushReplacement(
-        //   MaterialPageRoute(builder: (context) => HomePage()),
-        // );
+        await Constants.setConfigure(true);
       }
     });
-    // Future.delayed(const Duration(seconds: 16), () {
-    //   if (mounted) {
-    //     Navigator.of(context).push(
-    //       PageRouteBuilder(
-    //         transitionDuration: Duration(milliseconds: 800), // Feel free to tweak
-    //         pageBuilder: (context, animation, secondaryAnimation) => FlowvaHomePage(),
-    //         transitionsBuilder: (context, animation, secondaryAnimation, child) {
-    //           const beginOffset = Offset(1.0, 0.0); // Slide from right
-    //           const endOffset = Offset.zero;
-    //           const curve = Curves.easeOutCubic;
-    //
-    //           final offsetTween = Tween(begin: beginOffset, end: endOffset)
-    //               .chain(CurveTween(curve: curve));
-    //           final opacityTween = Tween<double>(begin: 0.0, end: 1.0);
-    //
-    //           return SlideTransition(
-    //             position: animation.drive(offsetTween),
-    //             child: FadeTransition(
-    //               opacity: animation.drive(opacityTween),
-    //               child: child,
-    //             ),
-    //           );
-    //         },
-    //       ),
-    //
-    //     );
-    //     //
-    //     // Navigator.of(context).pushReplacement(
-    //     //   MaterialPageRoute(builder: (context) => HomePage()),
-    //     // );
-    //   }
-    // });
+
   }
 
   @override
@@ -318,11 +287,21 @@ class _StepProgressPageState extends State<StepProgressPage>  with TickerProvide
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        // mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          SizedBox(height: 160,),
           Text(
-            "Personalizing your experience",
+            "Almost there",
+            style: GoogleFonts.manrope(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: Color(0xFF2B2B2B),
+            ),
+          ),
+          SizedBox(height: 50,),
+          Text(
+            "Getting Bravoo ready for you",
             style: GoogleFonts.manrope(
               fontSize: 20,
               fontWeight: FontWeight.w600,
@@ -340,6 +319,7 @@ class _StepProgressPageState extends State<StepProgressPage>  with TickerProvide
 
                   return ListView(
                     shrinkWrap: true,
+                    padding: EdgeInsets.zero,
                     children: [
                       SizedBox(
                         width: 271,
@@ -410,11 +390,12 @@ class _StepProgressPageState extends State<StepProgressPage>  with TickerProvide
               ),
             ),
           ),
+          SizedBox(height: 30,),
           Text(
-            "Customizing your preference...",
+            "Setting the stage for your next big win...",
             style: GoogleFonts.manrope(
               fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               color: Color(0xFF4A4A4A),
             ),
           ),

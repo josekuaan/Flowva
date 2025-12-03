@@ -1,6 +1,9 @@
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flutter/material.dart';
+import 'package:form_field_validator/form_field_validator.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'bravoo_ration_page.dart';
 
 class FeedbackPage extends StatefulWidget {
   const FeedbackPage({super.key});
@@ -10,6 +13,7 @@ class FeedbackPage extends StatefulWidget {
 }
 
 class _FeedbackPageState extends State<FeedbackPage> {
+  final message= TextEditingController();
   String? selectedValue;
   bool _isPressed = false;
   final List<String> feedbackOptions = [
@@ -127,10 +131,40 @@ class _FeedbackPageState extends State<FeedbackPage> {
               ),
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: 10),
             const Divider(thickness: 0.8, color: Color(0xFFE6E6E6)),
             const SizedBox(height: 20),
+            TextFormField(
+              controller: message,
+             maxLines: 4,
+              decoration: InputDecoration(
+                hintText: "Your message here",
+                hintStyle: GoogleFonts.manrope(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.black54,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                  borderSide: BorderSide(
+                    width: 0.5,
+                    color: Colors.grey.shade500,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
 
+                  borderSide: BorderSide(
+                    width: 0.5,
+                    color: Colors.grey.shade500,
+                  ),
+                ),
+              ),
+              validator: RequiredValidator(
+                errorText: "Message is required",
+              ),
+            ),
+            const SizedBox(height: 20),
             // Need to get in touch?
              Text(
               "Need to get in touch?",
@@ -143,7 +177,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             ),
             const SizedBox(height: 8),
              Text(
-              "We’ll start with some questions and get you to the right place.",
+              "Let’s start with a few questions to guide you to the right spot",
               style: GoogleFonts.manrope(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -151,77 +185,36 @@ class _FeedbackPageState extends State<FeedbackPage> {
               ) ,
             ),
             const SizedBox(height: 16),
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black.withOpacity(0.08)),
-                  borderRadius: BorderRadius.circular(50),
-
-                ),
-                child: LimitedBox(
-                  maxWidth: 200,
-                  child: GestureDetector(
-                    onTapDown: (_) => setState(() => _isPressed = true),
-                    onTapUp: (_) {
-                      setState(() => _isPressed = false);
-
-                    },
-                    onTapCancel: () => setState(() => _isPressed = false),
-                    child: AnimatedScale(
-                      scale: _isPressed ? 0.96 : 1.0,
-                      duration: const Duration(milliseconds: 100),
-                      curve: Curves.easeOut,
-                      child: PhysicalModel(
-                        color: Colors.transparent,
-                        elevation: _isPressed ? 1 : 8,
-                        // shadowColor: Colors.purple.withOpacity(0.25),
-                        borderRadius: BorderRadius.circular(50),
-                        child: Container(
-
-                          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 40),
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                Color(0xffffffff),
-                                Color(0xfff9f6ff),
-                              ],
-                            ),
-                            borderRadius: BorderRadius.circular(50),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.purple.withOpacity(0.08),
-                                blurRadius: 10,
-                                offset: const Offset(3, 2),
-                              ),
-                            ],
-                          ),
-                          child: Text(
-                            "Contact us",
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-            // Contact us button
+            RichText(text: TextSpan(children: [
+              TextSpan(text: "Reach out to us at",
+                style: GoogleFonts.manrope(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF4A4A4A),
+                ) ,),
+              TextSpan(text: "support@Bravoo.com ",
+                style: GoogleFonts.manrope(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF9013FE),
+                ) ,),
+              TextSpan(text: "or whatsapp us at +1 (587) 287-2064 ",
+                style: GoogleFonts.manrope(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF4A4A4A),
+                ) ,),
+            ])),
 
 
             const SizedBox(height: 60),
 
             // Disabled submit button
-            Container(
+            selectedValue!=null? FlowvaButton.blueButton(
+             name: "Submit",
+              apply: ()=>Navigator.push(context,
+                  MaterialPageRoute(builder: (ctx)=>BravooRatingPage()))
+           ) :Container(
               padding: EdgeInsets.all(4),
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.black.withOpacity(0.08)),

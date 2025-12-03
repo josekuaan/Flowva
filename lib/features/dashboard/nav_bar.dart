@@ -1,15 +1,17 @@
-import 'package:flowva/features/dashboard/discover/presentation/pages/discover.dart';
+
 import 'package:flowva/features/dashboard/earn/presentation/pages/earn_screen.dart';
 import 'package:flowva/features/dashboard/home/home_page.dart';
-import 'package:flowva/features/dashboard/library/presentation/pages/library.dart';
 import 'package:flowva/features/dashboard/profile/presentation/pages/profile_page.dart';
 import 'package:flowva/features/dashboard/quest/quest.dart';
+import 'package:flowva/features/mission/presentation/page/mission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class BottomNavBar extends StatefulWidget {
-  BottomNavBar({super.key});
+   int index;
+   // int i;
+  BottomNavBar({this.index=0,super.key});
 
   @override
   State<BottomNavBar> createState() => _BottomNavBarState();
@@ -17,13 +19,20 @@ class BottomNavBar extends StatefulWidget {
 
 class _BottomNavBarState extends State<BottomNavBar> {
   int currentIndex = 0;
+  int currentI = 0;
+  @override
+  void initState() {
+    currentIndex=widget.index;
+    // currentI=widget.i;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(//,DiscoverScreen(),LibraryScreen(),
-        body: Center(child: <Widget>[FlowvaHomePage(),QuestPage(),RewardScreen()].elementAt(currentIndex)),
+        body: Center(child: <Widget>[FlowvaHomePage(),MissionPage(),RewardScreen()].elementAt(currentIndex)),
 
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
@@ -59,36 +68,25 @@ class _BottomNavBarState extends State<BottomNavBar> {
               BottomNavigationBarItem(
                 icon: currentIndex == 0
                     ? Image.asset("assets/images/home.png")
-                    :  Image.asset("assets/images/home_stroke.png"),
+                    :  Image.asset("assets/images/Home_light.png"),
                 label: "Home",
               ),
               BottomNavigationBarItem(
-                icon:currentIndex == 1? Image.asset("assets/images/dis.png"): HugeIcon(
-                  icon: HugeIcons.strokeRoundedCompass,
-                  color: currentIndex == 1 ? Colors.black : Colors.grey,
-                  size: 24.0,
-                  strokeWidth: 2.5, // Custom stroke width
-                ),
-                label: "Discover",
-              ),
-              BottomNavigationBarItem(
-                icon:currentIndex == 2? Image.asset("assets/images/lib_filled.png"):HugeIcon(
-                  icon: HugeIcons.strokeRoundedLibrary,
-                  color: currentIndex == 2 ? Colors.black : Colors.grey,
-                  size: 24.0,
-                  strokeWidth: 2.5, // Custom stroke width
-                ),
-
-                label: "Library",
+                icon:currentIndex == 1 ?Image.asset("assets/images/mission_solid.png",
+                  color:Colors.black )
+                :
+                Image.asset("assets/images/mission_light.png",
+                  color:  Colors.grey,),
+                label: "Mission",
               ),
               BottomNavigationBarItem(
                 icon: HugeIcon(
                   icon: HugeIcons.strokeRoundedCoins01,
-                  color: currentIndex == 3 ? Colors.black : Colors.grey,
+                  color: currentIndex == 2? Colors.black : Colors.grey,
                   size: 24.0,
                   strokeWidth: 2.5, // Custom stroke width
                 ),
-                label: "Earn",
+                label: "Redeem",
               ),
 
             ],

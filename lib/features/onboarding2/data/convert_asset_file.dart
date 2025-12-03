@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 
-Future<File?> assetToFile(String assetPath) async {
+Future<String> assetToFile(String assetPath) async {
   final ByteData byteData = await rootBundle.load(assetPath);
 
   final Directory tempDir = await getTemporaryDirectory();
@@ -16,5 +16,5 @@ Future<File?> assetToFile(String assetPath) async {
     flush: true,
   );
 
-  return file;
+  return file.path;
 }

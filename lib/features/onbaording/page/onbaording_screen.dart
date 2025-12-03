@@ -1,19 +1,26 @@
 import 'package:flowva/features/common/app_enum.dart';
 import 'package:flowva/features/common/flowva_button.dart';
+import 'package:flowva/features/dashboard/nav_bar.dart';
+import 'package:flowva/features/login/presentation/login_page.dart';
 import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
+import 'package:flowva/features/onbaording/data/model/user_profile.dart';
 import 'package:flowva/features/onbaording/widget/second_screen.dart';
 import 'package:flowva/features/onbaording/widget/first_screen.dart';
 import 'package:flowva/features/onbaording/widget/third_screen.dart';
 import 'package:flowva/features/onboarding2/onbaord_second_stage.dart';
 import 'package:flowva/features/onboarding2/widget/login_bottom_sheet.dart';
 import 'package:flowva/features/splash_screen/splash_screen.dart';
+import 'package:flowva/session/session_manager.dart';
 import 'package:flowva/utility/ui_tool_mix.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:page_transition/page_transition.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class OnboardingScreen extends StatefulWidget {
   // OnboardingScreen({super.key})
+  var routeName="/";
 
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
@@ -27,6 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
   final _pass = TextEditingController();
   int currentPage = 0;
   bool _isTapped = false;
+  bool isLogin = true;
   late UserCubit userCubit;
 
   @override
@@ -38,9 +46,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset:false,
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(image: AssetImage("assets/images/bg2.png")),
+          image: DecorationImage(image: AssetImage("assets/images/bg2.png"),fit: BoxFit.cover,),
         ),
         child: Column(
           children: [
@@ -90,46 +99,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
             BlocListener<UserCubit, UserState>(
               bloc: userCubit,
               listener: (context, state) {
-                print(state);
                 if (state is UserLoading) {
-                  print(state);
                   setState(() {
-                    isSending.value=true;
+                    isSending.value = true;
                   });
-                } else if (state is UserSuccess) {
+                }
+                if (state is UserSuccess) {
                   setState(() {
-                    isSending.value=false;
+                    isSending.value = false;
                   });
                   showMessage(
-                    'Account Created successfully.',
+                    "Login Successfully",
+                    context,
+                    color: Colors.green,
+                    styleColor: Colors.white,
+                  );
+                  Future.delayed(Duration(seconds: 3), () {
+                    Navigator.of(context).pushAndRemoveUntil(
+                       MaterialPageRoute(builder: (ctx)=> BottomNavBar())
+                        ,
+                            (ctx) => false);
+                  });
+                }
+                if (state is UserFailure) {
+                  setState(() {
+                    isSending.value = false;
+                  });
+                  showMessage(
+                    state.error,
                     context,
                     color: Colors.white,
                     styleColor: Colors.black,
                     status: true,
                   );
-                  Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(
-                        builder: (context) => OnbaordSecondStage(
-                            data: {'email':_email,'pass':_pass}),
-                      ),
-                          (ctx) => false);
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => OnbaordSecondStage(),
-                  //   ),
-                  // ).then((v) {});
                 }
-                if (state is UserFailure) {}
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12.0),
                 child: FlowvaButton.blueButton(
                   name: "Get started",
-                  apply: () {
+                  apply: () async{
                     setState(() {
                       _isTapped = true;
                     });
+
                     _pageController.page == 2
                         ? showModalBottomSheet(
                             context: context,
@@ -142,29 +155,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
                               ),
                             ),
                             builder: (_) => LoginBottomSheet(
-                              apply: () {
-                                print(_email.text);
-                                // print(isSending.value);
-                                // if (_formkey.currentState!.validate()) {
-                                //   authCubit.signup(email:_email.text,pass: _pass.text);
-                                //   // context.read<AuthCubit>().add(
-                                //   //   LoginRequested(_email.text, _pass.text),
-                                //   // );
-                                // }
-                                if (_formkey.currentState!.validate()) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          OnbaordSecondStage(data: {'email':_email.text,'pass':_pass.text},),
+                              apply: (val) async{
+
+                                if(!_formkey.currentState!.validate())return;
+                                if(val['isLogin']){
+                                  userCubit.signIn(
+                                    userProfile: UserProfile(
+                                      email: _email.text,
+                                      pass: _pass.text,
+
                                     ),
-                                  ).then((v) {});
+                                  );
+                                  return;
                                 }
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        OnbaordSecondStage(data: {'email':_email.text,'pass':_pass.text,"isLogin":val['isLogin']},),
+                                  ),
+                                ).then((v) {});
+
+
                               },
                               formkey: _formkey,
                               email: _email,
                               pass: _pass,
                               isSending: isSending,
+                              isLogin: isLogin,
                             ),
                           )
                         : _pageController.nextPage(
@@ -190,79 +208,3 @@ class _OnboardingScreenState extends State<OnboardingScreen> with UIToolMixin{
   }
 }
 
-class SplashWrapper extends StatefulWidget {
-  const SplashWrapper({super.key});
-
-  @override
-  State<SplashWrapper> createState() => _SplashWrapperState();
-}
-
-class _SplashWrapperState extends State<SplashWrapper>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _moveAnim;
-  late Animation<double> _fadeAnim;
-  late Animation<double> _zoomAnim;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    );
-
-    _moveAnim = Tween<double>(
-      begin: 0,
-      end: 200,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-
-    _fadeAnim = Tween<double>(
-      begin: 1.0,
-      end: 0.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
-
-    // 👇 onboarding zooms in as splash animates
-    _zoomAnim = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
-
-    _controller.forward();
-  }
-
-  bool showOnboarding = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) {
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              // 👇 Onboarding page zooms in
-              ScaleTransition(scale: _zoomAnim, child: OnboardingScreen()),
-
-              // 👇 Splash divider animation on top
-              if (_fadeAnim.value > 0)
-                SplitSplashScreen(
-                  controller: _controller,
-                  moveAnim: _moveAnim,
-                  fadeAnim: _fadeAnim,
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}

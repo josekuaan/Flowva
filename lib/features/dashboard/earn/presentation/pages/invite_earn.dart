@@ -1,7 +1,6 @@
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flowva/features/dashboard/earn/data/models/mission_res.dart';
 import 'package:flowva/features/dashboard/earn/presentation/pages/referral_history_page.dart';
-import 'package:flowva/features/dashboard/earn/presentation/widgets/mission_tile_widget.dart';
 import 'package:flowva/features/dashboard/earn/presentation/widgets/social_media_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -19,32 +18,32 @@ class InviteAndEarnPage extends StatefulWidget {
 
 class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
   Duration timeLeft = Duration(days: 00, hours: 24, minutes: 13, seconds: 13);
-  final List<MissionResponse> missions = [
-    MissionResponse(
+  final List<_Mission> mission = [
+    _Mission(
       id: 'watch',
       title: 'Invite 10 users',
-      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
-      reward: '50',
-      bTitle: 'Claim',
-      progress: 0.0,
+      rightIcon:"assets/images/one_50.png",
+      points: '50',
+      subject: 'Claim',
+      progress: 0,
       completed: true,
     ),
-    MissionResponse(
+    _Mission(
       id: 'download',
       title: 'Invite 20 users total',
-      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
-      reward: '100',
-      bTitle: 'Claim',
-      progress: 0 / 1,
+      rightIcon:"assets/images/one_50.png",
+      points: '100',
+      subject: 'Claim',
+      progress:  1,
       completed: false,
     ),
-    MissionResponse(
+    _Mission(
       id: 'stars',
       title: 'Invite 30 users total',
-      rightIcon: Image.asset("assets/images/one_50.png", height: 22),
-      reward: '100',
-      progress: 0 / 1,
-      bTitle: 'Claim',
+      rightIcon: "assets/images/one_50.png",
+      points: '100',
+      progress:  1,
+      subject: 'Claim',
       completed: false,
     ),
   ];
@@ -110,130 +109,18 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
                     ],
                   ),
 
-                  const SizedBox(height: 24),
-
-                  /// --- Invite Button
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        LimitedBox(
-                          maxWidth: 220,
-                          // maxHeight:200,
-                          child: FlowvaButton.mediumBlack2Button(
-                              name: "Join this mission",
-                              fontSize: 14,
-                              apply: () {}
-                          ),
-                        ),
-                        SizedBox(width: 3),
-                        LimitedBox(
-                          maxWidth: 90,
-                          child: FlowvaButton.arrowShortWhiteButton(
-                            icon: Icon(Icons.more_horiz, color: Colors.black),
-                            color: Colors.black,
-                            apply: () {},
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
                   const SizedBox(height: 16),
 
-                  /// --- Referral Link
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: Colors.black.withOpacity(0.04), width: 1.5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Your Referral Link",
-                              style: GoogleFonts.manrope(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 14,
-                                color: const Color(0xFF191919),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Icon(Icons.copy, size: 16, color: Colors.grey),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 18),
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                  color: Colors.black.withOpacity(0.04), width: 1.5),
-                              boxShadow: [
-                                BoxShadow(
-                                    color: Color(0xFFAAA7A7).withOpacity(0.01)
-                                )
-                              ]
-                          ),
-                          child: Text(
-                            "https://flowwa.ref.12419",
-                            style: GoogleFonts.manrope(
-                                color: const Color(0xFF9013FE),
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        /// Social Buttons
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SocialMediaCards(
-                              color: Colors.black.withOpacity(0.04),
-                              textColor: Colors.black,
-                              icon: Image.asset("assets/images/whatsapp.png"),
-                              label: "Whatsapp",
-                            ),
-                            const SizedBox(width: 16),
-                            SocialMediaCards(
-                              color: Colors.black.withOpacity(0.04),
-                              textColor: Colors.black,
-                              icon: Image.asset("assets/images/x.png"),
-                              label: "X (Twitter)",
-                            ),
-                            const SizedBox(width: 16),
-                            SocialMediaCards(
-                              color: Colors.black.withOpacity(0.04),
-                              textColor: Colors.black,
-                              icon: Image.asset("assets/images/linkedin.png"),
-                              label: "LinkedIn",
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                  /// --- Invite Button
+                  FlowvaButton.blueButton(
+                      name: "Share with Friends",
+                      fontSize: 14,
+                      icon: Icon(Icons.person_add_alt_1,color: Colors.white),
+                      apply: () {}
                   ),
+                  const SizedBox(height: 16),
 
-                  const SizedBox(height: 28),
+
 
                   /// --- Active Missions Section
                   Row(
@@ -256,48 +143,7 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
 
                   /// --- Mission Card
                   _buildMissionCard(),
-                  const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.only(left: 15, top: 2, right: 2, bottom: 2),
-                    decoration: BoxDecoration(
-                      color: Color(0xFFFEF8FA),
-                      borderRadius: BorderRadius.circular(16),
 
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("Referral Goal Board",
-                          style: GoogleFonts.baloo2(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                          ),),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Image.asset("assets/images/vertical_progress2.png",fit:BoxFit.cover,),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                children: missions.map((m) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(bottom: 14),
-                                    child: MissionTile(
-                                      mission: m,
-                                      onClaim: () {
-                                        // _claimMission(idx);
-                                      },
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
                   const SizedBox(height: 20),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,156 +221,6 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
 
                       const SizedBox(height: 26),
 
-                      // Templates & Pre writes header
-                      Row(
-                        children: [
-                          _circleIcon(
-                              HugeIcon(icon: HugeIcons.strokeRoundedUserSharing,size: 18,)),
-                          const SizedBox(width: 10),
-                          Text(
-                            "Templates & Pre writes",
-                            style: GoogleFonts.manrope(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      // segmented control (chips)
-                      Container(
-                        height: 40,
-                        child: Row(
-                          children: [
-                            ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              padding: const EdgeInsets.symmetric(vertical: 3),
-                              itemCount: tabs.length,
-                              separatorBuilder: (_, __) => const SizedBox(width: 5),
-                              itemBuilder: (context, index) {
-                                isSelected2 = selectedIndex2 == index;
-                                return GestureDetector(
-                                  onTap: () {
-                                    setState(() => selectedIndex2 = index);
-                                  },
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 300),
-
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isSelected2 ? Colors.white : null,
-                                      borderRadius: BorderRadius.circular(120),
-                                      border: isSelected2
-                                          ? Border.all(
-                                        width: 0.2,
-                                        color: Colors.black.withOpacity(0.6),
-                                      )
-                                          : null,
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        tabs[index],
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected2
-                                              ? Colors.black
-                                              : Colors.black.withOpacity(0.6),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Template card list
-                      _buildTemplateCard(
-                        text:RichText(
-                          // textAlign: TextAlign.center,
-                          text: TextSpan(
-                            style: GoogleFonts.manrope(
-                              color: Colors.black,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            children: [
-                              TextSpan(text: "Hey I use Flowwa to manage my tools. Join with my link: ["),
-                              TextSpan(
-                                text: "link",
-                                style: TextStyle(
-                                  color: Color(0xFF7367F0), // Purple color
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              TextSpan(text: " ] — we’re running a Boomsnap draw!"),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _buildTemplateCard(
-                        text:RichText(
-                          // textAlign: TextAlign.center,
-                          text: TextSpan(
-                            style: GoogleFonts.manrope(
-                              color: Colors.black,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            children: [
-                              TextSpan(text: "Hey I use Flowwa to manage my tools. Join with my link: ["),
-                              TextSpan(
-                                text: "link",
-                                style: TextStyle(
-                                  color: Color(0xFF7367F0), // Purple color
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              TextSpan(text: " ] — we’re running a Boomsnap draw!"),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _buildTemplateCard(
-                        text:RichText(
-                          // textAlign: TextAlign.center,
-                          text: TextSpan(
-                              style: GoogleFonts.manrope(
-                                color: Colors.black,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            children: [
-                              TextSpan(text: "Hey I use Flowwa to manage my tools. Join with my link: ["),
-                              TextSpan(
-                                text: "link",
-                                style: TextStyle(
-                                  color: Color(0xFF7367F0), // Purple color
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              TextSpan(text: " ] — we’re running a Boomsnap draw!"),
-                            ],
-                          ),
-                        )
-
-
-                      ),
-
-                      const SizedBox(height: 20),
 
                       // Tip / Anti Abuse box
                       Container(
@@ -559,7 +255,7 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
                               style: GoogleFonts.manrope(
                                 color: Colors.black,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -1105,18 +801,18 @@ class _InviteAndEarnPageState extends State<InviteAndEarnPage> {
 class _Mission {
   final String id;
   final String title;
-  Widget rightIcon;
-  final String reward;
-  final String bTitle;
-  final double progress;
+  String rightIcon;
+  final String points;
+  final String subject;
+  final int progress;
   final bool completed;
 
   _Mission({
     required this.id,
     required this.title,
     required this.rightIcon,
-    required this.reward,
-    required this.bTitle,
+    required this.points,
+    required this.subject,
     required this.progress,
     required this.completed,
   });
@@ -1139,8 +835,8 @@ class _Mission {
       id: id,
       title: title,
       rightIcon: rightIcon,
-      reward: reward,
-      bTitle: bTitle,
+      points: points,
+      subject: subject,
       progress:progress ,
       completed: completed ?? this.completed,
     );
@@ -1149,6 +845,174 @@ class _Mission {
 String _progressTextFromValue(double progress) {
   // simple mapping for demo: 0 -> 0/1, 1/3 -> 1/3, etc.
   if (progress == 0.0) return '0/1';
+  if ((progress - 1 / 3).abs() < 0.01) return '1/3';
+  // fallback
+  return '${(progress * 1).round()}/${1}';
+}
+
+class MissionTile extends StatelessWidget {
+  final _Mission mission;
+  final VoidCallback onClaim;
+
+  const MissionTile({required this.mission, required this.onClaim, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+print(mission.id);
+    return Container(
+      padding: const EdgeInsets.only(left: 10, top: 2, right: 2, bottom: 2),
+      decoration: BoxDecoration(
+        color: mission.completed ?Color(0xFFF6FDF5):Color(0xFFF6FDF5),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          mission.icon,
+          const SizedBox(width: 5),
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(
+                  width: 180,
+                  child: Text(
+                    mission.title!,
+                    style: GoogleFonts.baloo2(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color:mission.id=="rate"?Colors.black.withOpacity(0.24): Colors.black.withOpacity(0.50),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                mission.completed
+                    ? Image.asset("assets/images/mark.png")
+                    : Container(
+                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Stack(
+                          children: [
+                            // Background color (track)
+                            Container(
+                              height: 20,
+                              decoration: BoxDecoration(
+                                color: Color(0xFFF1F1F1),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    const Color(0xFFD9AEFF),
+                                    const Color(0xFF550AA9),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            // Gradient progress bar
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                return Container(
+                                  height: 16,
+                                  width: constraints.maxWidth * mission.progress!,
+                                  // width proportional to value
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFF1F1F1),
+                                    gradient:LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        const Color(0xFFD9AEFF),
+                                        const Color(0xFF550AA9),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        left: 50,
+                        right: 50,
+                        top: -1,
+
+                        child: Center(
+                          child: Text(
+                            progressTextFromValue(mission.progress!),
+                            style: GoogleFonts.baloo2(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color:Colors.white.withOpacity(0.42),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // const SizedBox(height: 4),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          Container(
+            padding: EdgeInsets.only(top: 8, right: 8, left: 8),
+            // height: 80,
+            width: 88,
+            decoration: BoxDecoration(
+              color: mission.completed ?Color(0xFFF1F1F1):Color(0xFF9013FE).withOpacity(0.08),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    mission.id.isNotEmpty?Image.asset(mission.rightIcon,height: 22,):Image.network(mission.rightIcon,height: 22,),
+                    SizedBox(width: 5),
+                    Text(
+                      "${mission.points}",
+                      style: GoogleFonts.manrope(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black.withOpacity(0.34),
+                      ),
+                    ),
+                  ],
+                ),
+                // SizedBox(height: 5),
+                // const SizedBox(height: 10),
+
+                FlowvaButton.purpleButton(
+                    color: mission.completed!?Colors.grey:null,
+                    name: "${mission.subject}",
+                    apply: onClaim
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String progressTextFromValue(int progress) {
+  // simple mapping for demo: 0 -> 0/1, 1/3 -> 1/3, etc.
+  if (progress == 1) return '0/1';
   if ((progress - 1 / 3).abs() < 0.01) return '1/3';
   // fallback
   return '${(progress * 1).round()}/${1}';

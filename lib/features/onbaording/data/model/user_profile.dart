@@ -2,13 +2,17 @@ class UserProfile {
   String? id;
   String? userId;
   String? name;
+  String? bio;
+  String? pass;
   String? fullName;
   String? email;
+   bool? isLogin;
   String? referralCode;
   String? referrerEmail;
   String? referrerName;
   String? profilePic;
   int? totalPoints;
+  int? basePoints;
   int? referralCount;
   int? currentStreak;
   bool? isBanned;
@@ -21,8 +25,11 @@ class UserProfile {
   UserProfile({
     this.id,
     this.name,
+    this.bio,
+    this.pass,
     this.fullName,
     this.email,
+    this.isLogin,
     this.referrerName,
     this.referrerEmail,
     this.referralCode,
@@ -33,6 +40,7 @@ class UserProfile {
     this.goals,
     this.currentStreak,
     this.totalPoints,
+    this.basePoints,
     this.isBanned,
     this.isAuthenticated,
   });
@@ -47,6 +55,9 @@ class UserProfile {
     if (json['name'] != null) {
       name = json['name'];
     }
+    if (json['bio'] != null) {
+      bio = json['bio'];
+    }
     if (json['full_name'] != null) {
       fullName = json['full_name'];
     }
@@ -54,6 +65,7 @@ class UserProfile {
     if (json['email'] != null) {
       email = json['email'];
     }
+
     if (json['interest'] != null) {
       interest = json['interest'];
     }
@@ -76,6 +88,9 @@ class UserProfile {
     }
     if (json['total_points'] != null) {
       totalPoints = json['total_points'];
+    }
+    if (json['base_point'] != null) {
+      basePoints = json['base_point'];
     }
     if (json['referral_count'] != null) {
       referralCount = json['referral_count'];
@@ -109,17 +124,33 @@ class UserProfile {
     if (name != null && name!.isNotEmpty) {
       data["name"] = name;
     }
+    if(isLogin!=null){
+      data["isLogin"] = isLogin;
+    }
+
+    if (bio != null && bio!.isNotEmpty) {
+      data["bio"] = bio;
+    }
+    if (pass!= null) {
+      data['pass'] =pass ;
+    }
     if (fullName != null && fullName!.isNotEmpty) {
       data["full_name"] = fullName;
     }
     if (email != null && email!.isNotEmpty) {
       data["email"] = email;
     }
+    if (goals != null) {
+      data["goals"] = goals;
+    }
     if (referralCount != null) {
       data["referral_count"] = referralCount;
     }
     if (profilePic != null) {
       data["profile_image"] = profilePic;
+    }
+    if (userId != null) {
+      data["user_id"] = userId;
     }
     return data;
   }

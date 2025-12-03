@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
 
+import 'bravoo_ration_page.dart';
 import 'feed_back.dart';
 
 class HelpPage extends StatelessWidget {
@@ -23,7 +24,7 @@ class HelpPage extends StatelessWidget {
       title: Text(
         title,
         style: GoogleFonts.manrope(
-          fontSize: 14,
+          fontSize: 16,
           fontWeight: FontWeight.w700,
           color: Color(0xFF191919),
         ),
@@ -47,7 +48,7 @@ class HelpPage extends StatelessWidget {
 appBar: AppBar(
 
   title:Text(
-      "Help",
+      "Get Help",
       style: GoogleFonts.manrope(
         fontSize: 20,
         fontWeight: FontWeight.w700,
@@ -103,21 +104,10 @@ appBar: AppBar(
                 ),
                 const Divider(height: 1, color: Color(0xFFF1F1F1)),
                 buildTile(
-                  HugeIcon(icon: HugeIcons.strokeRoundedFlag02,strokeWidth: 2,color: Color(0xFF191919), size: 20),
-                  "Report Something",
-                  apply: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (ctx) => LoginAndSecurityScreen()),
-                  ),
-                ),
-                const Divider(height: 1, color: Color(0xFFF1F1F1)),
-                buildTile(
                   HugeIcon(icon: HugeIcons.strokeRoundedMegaphone02,strokeWidth: 2,color: Color(0xFF191919), size: 20),
-                  "Leave a Feedback",
-                  apply: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (ctx) => FeedbackPage()),
-                  ),
+                  "Leave a Review",
+                  apply: ()=>Navigator.push(context,
+                      MaterialPageRoute(builder: (ctx)=>BravooRatingPage()))
                 ),
           ],
         ),
@@ -241,6 +231,10 @@ class _HelpWidgetState extends State<HelpWidget> {
                                 setState(() {
                                   selectedOption = items[i]["label"];
                                 });
+                                   Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (ctx) => FeedbackPage()),
+                                );
                               },
                               child: Container(
                                 margin: const EdgeInsets.only(bottom: 16),

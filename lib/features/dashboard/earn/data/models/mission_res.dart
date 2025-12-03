@@ -1,46 +1,57 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
+class MissionResponse{
+  List<Mission>? mission;
+  MissionResponse.fromJson(Map<String,dynamic>json){
+    mission=List<Mission>.from(json['mission'].map((e)=>Mission.fromJson(e)));
+  }
+}
+class Mission {
+   int? id;
+   String? title;
+   String? subject;
+  String? rightIcon;
+   String? points;
+   int? progress;
+   bool? completed;
 
-class MissionResponse {
-  final String id;
-  final String title;
-  Widget rightIcon;
-  final String reward;
-  final String bTitle;
-  final double progress;
-  final bool completed;
-
-  MissionResponse({
-    required this.id,
-    required this.title,
-    required this.rightIcon,
-    required this.reward,
-    required this.bTitle,
-    required this.progress,
-    required this.completed,
+  Mission({
+     this.id,
+     this.title,
+     this.subject,
+     this.rightIcon,
+     this.points,
+     this.progress,
+     this.completed,
   });
-
+Mission.fromJson(Map<String,dynamic>json){
+  id=json['id'];
+  title=json['title'];
+  subject=json['subject'];
+  rightIcon=json['right_icon'];
+  points=json['points'];
+  progress=json['progress'];
+  completed=json['completed'];
+}
   Widget get icon {
-    switch (id) {
+    switch (subject!.toLowerCase()) {
       case 'watch':
-        return Image.asset("assets/images/10.png", height: 28);
-      case 'download':
-        return Image.asset("assets/images/20.png", height: 28);
-      case 'stars':
-        return Image.asset("assets/images/30.png", height: 28);
+        return Image.asset("assets/images/play.png", height: 28);
+      case 'rate us':
+        return Image.asset("assets/images/thumb_stars.png", height: 28);
+      case 'invite':
+        return Image.asset("assets/images/tt.png", height: 28);
       default:
         return Container();
     }
   }
 
-  MissionResponse copyWith({bool? completed}) {
-    return MissionResponse(
+  Mission copyWith({bool? completed}) {
+    return Mission(
       id: id,
       title: title,
+      subject: subject,
       rightIcon: rightIcon,
-      reward: reward,
-      bTitle: bTitle,
+      points: points,
       progress:progress ,
       completed: completed ?? this.completed,
     );

@@ -11,31 +11,25 @@ class RegistrationStepWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final tasks = [
       {
-        'title': '2 of 6 Complete',
-        'desc': 'Add your first tool to your Library and earn 20 points',
+        'title': '2 of 5 Check-in',
+        'desc': 'Check-in for the first time to start your Bravoo journey ☺️',
         'done': true,
       },
       {
-        'title': '3 of 6 Complete',
-        'desc': 'Create your first stack and earn 20 points',
+        'title': '3 of 5 Mission',
+        'desc': 'Complete your first mission and earn rewards',
         'done': false,
       },
       {
-        'title': '4 of 6 Complete',
-        'desc': 'Find a new app you want to add or explore and earn 20 points',
+        'title': '4 of 5 Level-up',
+        'desc': 'Level-up your first skill to unlock new potential',
         'done': false,
       },
       {
-        'title': '5 of 6 Complete',
-        'desc': 'Keep track of your subscriptions and earn 20 points',
+        'title': '5 of 5',
+        'desc': 'Invite your first friend and earn 100  B-Coin as a thank you.',
         'done': false,
-      },
-      {
-        'title': '6 of 6 Complete',
-        'desc':
-            'Invite your friend. Earn 50 points for your first referral, 25 points for each after',
-        'done': false,
-      },
+      }
     ];
 
     return Stack(

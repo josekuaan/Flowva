@@ -1,13 +1,21 @@
 import 'package:flowva/features/common/flowva_button.dart';
+import 'package:flowva/features/mission/data/model/rewards_summary_response.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LeaderboardPage extends StatelessWidget {
   final Color primaryColor = Color(0xFF9419FD); // Purple gradient base
   final Color secondaryColor = Color(0xFFFDD3D8);
+  List<RewardsSummary>rewardsSummary=[];
+  LeaderboardPage({required this.rewardsSummary});
 
   @override
   Widget build(BuildContext context) {
+    rewardsSummary.sort((a, b) => b.totalPointRedeemed!.compareTo(a.totalPointRedeemed!));
+
+    final first = rewardsSummary[0];
+    final second = rewardsSummary.length > 1 ? rewardsSummary[1] : null;
+    final third = rewardsSummary.length > 2 ? rewardsSummary[2] : null;
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -65,7 +73,7 @@ class LeaderboardPage extends StatelessWidget {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Keep the momentum going! You are number 49!',
+                        'Keep the momentum going! You are number 49 this month!',
                         style: GoogleFonts.manrope(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -78,33 +86,7 @@ class LeaderboardPage extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20),
-          Align(
-            alignment: Alignment.topRight,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.06),
-                borderRadius: BorderRadius.circular(8),
 
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.info_outline, color: Colors.white),
-                  const SizedBox(width: 6),
-                  Text(
-                    ' 29d 24h 00m',
-                    style: GoogleFonts.manrope(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
           SizedBox(height: 20),
           // Podium
           Container(
@@ -120,12 +102,10 @@ class LeaderboardPage extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 32,
-                        backgroundImage: AssetImage(
-                          'assets/images/person1.png',
-                        ),
+                        backgroundImage:NetworkImage(second!.userProfile!.profilePic!),
                       ),
                       SizedBox(height: 8),
-                      Text('Naomi', style: TextStyle(color: Colors.white)),
+                      Text(second.userProfile!.name.toString(), style: TextStyle(color: Colors.white)),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -147,10 +127,11 @@ class LeaderboardPage extends StatelessWidget {
                             Image.asset("assets/images/one_50.png", height: 12),
                             const SizedBox(width: 6),
                             Text(
-                              '18,210',
+                              "${second.totalPointRedeemed}",
                               style: GoogleFonts.manrope(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 10,
+                                color: Colors.white
                               ),
                             ),
                           ],
@@ -165,13 +146,11 @@ class LeaderboardPage extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 40,
-                        backgroundImage: AssetImage(
-                          'assets/images/person1.png',
-                        ),
+                        backgroundImage: NetworkImage(first!.userProfile!.profilePic!),
                       ),
                       SizedBox(height: 8),
                       Text(
-                        'Jay',
+                        first.userProfile!.name.toString(),
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -198,10 +177,11 @@ class LeaderboardPage extends StatelessWidget {
                             Image.asset("assets/images/one_50.png", height: 12),
                             const SizedBox(width: 6),
                             Text(
-                              '26,120',
+                              "${first.totalPointRedeemed}",
                               style: GoogleFonts.manrope(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 10,
+                                  color: Colors.white
                               ),
                             ),
                           ],
@@ -217,12 +197,10 @@ class LeaderboardPage extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 32,
-                        backgroundImage: AssetImage(
-                          'assets/images/person1.png',
-                        ),
+                        backgroundImage: NetworkImage(third!.userProfile!.profilePic!),
                       ),
                       SizedBox(height: 8),
-                      Text('Max', style: TextStyle(color: Colors.white)),
+                      Text(third.userProfile!.name.toString(), style: TextStyle(color: Colors.white)),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -244,10 +222,11 @@ class LeaderboardPage extends StatelessWidget {
                             Image.asset("assets/images/one_50.png", height: 12),
                             const SizedBox(width: 6),
                             Text(
-                              ' 15,160',
+                              "${third.totalPointRedeemed}",
                               style: GoogleFonts.manrope(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 10,
+                                  color: Colors.white
                               ),
                             ),
                           ],
@@ -309,35 +288,18 @@ class LeaderboardPage extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        leaderboardTile(
-                          rank: 1,
-                          name: 'James Martins',
-                          role: 'Design',
-                          score: '26,120',
-                          image: 'assets/images/person1.png',
-                        ),
-                        leaderboardTile(
-                          rank: 2,
-                          name: 'John Wick',
-                          role: 'Customer Support',
-                          score: '15,160',
-                          image: 'assets/images/person1.png',
-                        ),
-                        leaderboardTile(
-                          rank: 3,
-                          name: 'Hank Pym',
-                          role: 'Virtual Assistant',
-                          score: '15,160',
-                          image: 'assets/images/person1.png',
-                        ),
-                        leaderboardTile(
-                          rank: 4,
-                          name: 'Diana Prince',
-                          role: 'Content Creation',
-                          score: '15,160',
-                          image: 'assets/images/person1.png',
-                          isLast: true,
-                        ),
+                        ...rewardsSummary.map((e){
+                          return  leaderboardTile(
+                            rank: 1,
+                            name: e.userProfile!.name!,
+                            role: e.userProfile!.bio!,
+                            score: e.totalPointRedeemed.toString(),
+                            image: e.userProfile!.profilePic!,
+
+                          );
+                        })
+
+
                       ],
                     ),
                   ),
@@ -386,7 +348,7 @@ class LeaderboardPage extends StatelessWidget {
             ],
           ),
           SizedBox(width: 12),
-          CircleAvatar(radius: 24, backgroundImage: AssetImage(image)),
+          CircleAvatar(radius: 24, backgroundImage: NetworkImage(image)),
           SizedBox(width: 12),
           Expanded(
             child: Column(

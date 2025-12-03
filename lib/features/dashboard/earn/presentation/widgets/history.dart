@@ -5,7 +5,7 @@ class RewardTransaction {
   final String title;
   final String subtitle;
   final String type; // Missions, Reward, Jackpot, Conversion, Referral
-  final int amount; // Positive for earned, negative for spent
+  final String amount; // Positive for earned, negative for spent
   final DateTime date;
 
   RewardTransaction({
@@ -25,24 +25,24 @@ class RewardsHistoryPage extends StatelessWidget {
     final transactions = [
       // October 2025
       RewardTransaction(
-        title: 'Completed “Flowva Explorer Streak” Mission',
+        title: 'Completed Community Mission',
         subtitle: 'Today, 2:14 PM',
         type: 'Missions',
-        amount: 500,
+        amount: '+500',
         date: DateTime(2025, 10, 16),
       ),
       RewardTransaction(
         title: 'Redeemed \$5 Gift Card',
         subtitle: 'Today, 2:14 PM',
         type: 'Reward',
-        amount: -5000,
+        amount: '-5,000',
         date: DateTime(2025, 10, 16),
       ),
       RewardTransaction(
-        title: 'Entered Flowva Jackpot',
+        title: 'Entered Bravoo Jackpot',
         subtitle: 'Today, 2:14 PM',
         type: 'Jackpot',
-        amount: -100,
+        amount: '-100',
         date: DateTime(2025, 10, 16),
       ),
 
@@ -51,14 +51,14 @@ class RewardsHistoryPage extends StatelessWidget {
         title: 'Redeemed 10,000 Coins to ₦1,000',
         subtitle: 'Today, 2:14 PM',
         type: 'Conversion',
-        amount: -10000,
+        amount: '-10,000',
         date: DateTime(2025, 8, 16),
       ),
       RewardTransaction(
         title: 'Referral Bonus 2 new members joined',
         subtitle: 'Today, 2:14 PM',
         type: 'Referral',
-        amount: 400,
+        amount: '+400',
         date: DateTime(2025, 8, 16),
       ),
     ];
@@ -74,7 +74,7 @@ class RewardsHistoryPage extends StatelessWidget {
     return Container(
       child: ListView(
         shrinkWrap: true,
-        padding: EdgeInsets.only(top: 16),
+        padding: EdgeInsets.only(top: 16,right: 16,left: 16),
         children: [
           _buildStatsRow(context),
           const SizedBox(height: 20),
@@ -96,7 +96,7 @@ class RewardsHistoryPage extends StatelessWidget {
           'Total Coins\nEarned',
         ),
         _buildStatCard(
-          Image.asset("assets/images/gift.png"),
+          Image.asset("assets/images/gift_with_money.png"),
           '8',
           'Rewards\nRedeemed',
         ),
@@ -115,7 +115,7 @@ class RewardsHistoryPage extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 4),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withOpacity(0.5),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withOpacity(0.5)),
         ),
@@ -137,7 +137,7 @@ class RewardsHistoryPage extends StatelessWidget {
               label,
 
               style: GoogleFonts.manrope(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: Color(0xFF767676),
               ),
@@ -180,8 +180,8 @@ class RewardsHistoryPage extends StatelessWidget {
 
     final iconMap = {
       'Missions': Image.asset("assets/images/one_50.png"),
-      'Reward': Image.asset("assets/images/white_gift.png"),
-      'Jackpot': Image.asset("assets/images/jack_txn.png"),
+      'Reward': Image.asset("assets/images/gift_with_money.png",fit: BoxFit.cover,),
+      'Jackpot': Image.asset("assets/images/flying_coins.png"),
       'Conversion': Image.asset("assets/images/blue_cards.png"),
       'Referral': Image.asset("assets/images/frends.png"),
     };
@@ -190,7 +190,7 @@ class RewardsHistoryPage extends StatelessWidget {
     Widget icon = iconMap[tx.type] ?? Icons.info as Widget;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 5),
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.only(right: 10,left:10,bottom:15,top: 4),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.7),
@@ -223,7 +223,7 @@ class RewardsHistoryPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Container(
-                width: 80,
+                width: 90,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: color,
@@ -235,7 +235,7 @@ class RewardsHistoryPage extends StatelessWidget {
                 child: Text(
                   tx.type,
                   style: GoogleFonts.manrope(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
                   ),
@@ -245,9 +245,9 @@ class RewardsHistoryPage extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                (tx.amount > 0 ? '+' : '') + tx.amount.toString(),
+                 tx.amount.toString(),
                 style: GoogleFonts.manrope(
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: color,
                 ),
@@ -255,7 +255,7 @@ class RewardsHistoryPage extends StatelessWidget {
               Text(
                 tx.subtitle,
                 style: GoogleFonts.manrope(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF5F5F5F),
                 ),

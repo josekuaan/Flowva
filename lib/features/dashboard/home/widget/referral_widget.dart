@@ -1,6 +1,8 @@
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flowva/features/common/flowva_colors.dart';
 import 'package:flowva/features/dashboard/earn/presentation/pages/badge_page.dart';
+import 'package:flowva/features/dashboard/earn/presentation/pages/invite_earn.dart';
+import 'package:flowva/features/onbaording/data/model/user_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -8,100 +10,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 
 class ReferralPage extends StatelessWidget {
-  String?referralCode;
-   ReferralPage( {this.referralCode,super.key});
+  UserProfile? userProfile;
+   ReferralPage( {super.key,required this.userProfile });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // "Go to missions" centered pill
-        Center(
-          child: OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
-              side: BorderSide(color: Colors.grey.shade300),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(30),
-              ),
-              backgroundColor: Colors.white,
-            ),
-            onPressed: () {},
-            child: Text(
-              'Go to missions',
-              style: GoogleFonts.manrope(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 18),
 
-        // Curated header
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Curated just for you',
-              style: GoogleFonts.manrope(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ),
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 15,
-                  vertical: 3,
-                ),
-                side: BorderSide(color: Colors.grey.shade300),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                backgroundColor: Colors.white,
-              ),
-              onPressed: (){},
-              child: Text(
-                'See more',
-                style: GoogleFonts.manrope(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
 
-        // Curated horizontal icons
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            curatedTile(
-              'Canva',
-              Image.asset("assets/images/canvas.png", height: 22),
-            ),
-            curatedTile(
-              'Figma',
-              Image.asset("assets/images/figma.png", height: 22),
-            ),
-            curatedTile(
-              'Canva',
-              Image.asset("assets/images/adobe.png", height: 22),
-            ),
-            curatedTile(
-              'Pitch',
-              Image.asset("assets/images/pitch.png", height: 22),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 40),
 
         // Big invite card / illustration
         Container(
@@ -121,22 +39,23 @@ class ReferralPage extends StatelessWidget {
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
+                // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  SizedBox(height: 20),
                   Center(
                     child: Image.asset(
                       "assets/images/gift_bag.png",
                       height: 67,
                     ),
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: 16),
                   Image.asset("assets/images/logo.png", height: 30),
                   SizedBox(height: 8),
                   Text(
-                    'Invite with Ease',
+                    'Invite and Earn',
                     style: GoogleFonts.manrope(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
                       color: Colors.black,
                     ),
                     textAlign: TextAlign.center,
@@ -148,11 +67,11 @@ class ReferralPage extends StatelessWidget {
         ),
         Center(
           child: Text(
-            'Every friend counts: 25 Coins for you, 25 for them.',
+            'Every friend counts: Get 50 Coins each when your friend checks in for the first time.',
             textAlign: TextAlign.center,
             style: GoogleFonts.manrope(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
               color: Color(0xFF5F5F5F),
             ),
           ),
@@ -179,7 +98,7 @@ class ReferralPage extends StatelessWidget {
           child: GestureDetector(
             onTap: (){
               Clipboard.setData(
-                ClipboardData(text: 'https://app.flowvahub.com?ref=$referralCode'),
+                ClipboardData(text: 'https://app.flowvahub.com?ref=${userProfile!.referralCode}'),
               );
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -196,10 +115,10 @@ class ReferralPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Your referral link',
+                      'Your Referral Link',
                       style: GoogleFonts.manrope(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
                         color: Colors.black,
                       ),
                     ),
@@ -233,7 +152,7 @@ class ReferralPage extends StatelessWidget {
                       Icon(Icons.link, size: 18, color: kPurple),
                       SizedBox(width: 8),
                       Text(
-                        'https://app.flowvahub.com?ref=$referralCode',
+                        'https://app.flowvahub.com?ref=${userProfile!.referralCode}',
                         style: GoogleFonts.manrope(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
@@ -250,7 +169,7 @@ class ReferralPage extends StatelessWidget {
                   width: double.infinity,
                   height: 220,
                   decoration: BoxDecoration(
-                    color: kCard,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(18),
                     boxShadow: [
                       BoxShadow(
@@ -267,9 +186,10 @@ class ReferralPage extends StatelessWidget {
                   child: Column(
                     children: [
                       FlowvaButton.blueButton(
-                        name: "Share Referral Link",
+                        name: "Invite friends",
                         color: Colors.white,
-                        icon: Image.asset("assets/images/share.png", color: Colors.white),
+                        icon: Icon(Icons.person_add_alt_1,color: Colors.white),
+                        apply: ()=>Navigator.push(context, MaterialPageRoute(builder: (ctx)=>InviteAndEarnPage()))
                       ),
                       const SizedBox(height: 20),
                       // Progress row
@@ -285,40 +205,40 @@ class ReferralPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Next Unlock :',
+                                  'First 10 referrals :',
                                   style: GoogleFonts.manrope(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
                                     color: Colors.black87,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
                                 Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.end,
                                   children: [
-                                    Text(
-                                      '1000',
-                                      style: GoogleFonts.manrope(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: kPurple,
-                                      ),
-                                    ),
+                                    // Text(
+                                    //   "${userProfile!.referralCount}",
+                                    //   style: GoogleFonts.manrope(
+                                    //     fontSize: 14,
+                                    //     fontWeight: FontWeight.w700,
+                                    //     color: kPurple,
+                                    //   ),
+                                    // ),
 
                                     RichText(
                                       text: TextSpan(
                                         children: [
                                           TextSpan(
-                                            text: "1 ",
+                                            text: "${userProfile!.referralCount}",
                                             style: GoogleFonts.manrope(
                                               fontSize: 16,
-                                              color: Colors.black,
+                                              color: kPurple,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                           TextSpan(
-                                            text: "/10",
+                                            text: "/1000",
                                             style: GoogleFonts.manrope(
                                               fontSize: 12,
                                               color: Colors.grey,
@@ -336,7 +256,7 @@ class ReferralPage extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(12),
                                     child: LinearProgressIndicator(
                                       minHeight: 8,
-                                      value: 0.6, // 1 / 10 shown in screenshot
+                                      value:userProfile!.referralCount!/10, // 1 / 10 shown in screenshot
                                       backgroundColor: kLightGray,
                                       valueColor: AlwaysStoppedAnimation(kPurple),
                                     ),
@@ -354,30 +274,20 @@ class ReferralPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              Text(
-                                'You referred',
-                                style: GoogleFonts.manrope(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              SizedBox(width: 8),
-                              Icon(
-                                Icons.info_outline,
-                                size: 18,
-                                color: Colors.black38,
-                              ),
-                            ],
+                          Text(
+                            'You referred',
+                            style: GoogleFonts.manrope(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
                           ),
                           Row(
                             children:  [
                               Image.asset("assets/images/user.png"),
                               SizedBox(width: 6),
                               Text(
-                                '0',
+                                "${userProfile!.referralCount}",
                                 style: GoogleFonts.manrope(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,

@@ -18,42 +18,23 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
   // Dummy mission data
   final List<Map<String, dynamic>> missions = [
     {
-      'title': 'Add 5 tools to your library',
+      'title': 'Share Your Streak',
       'desc':
-          "Bring your tools to Flowva. Organize and save your favorite tools in your library.",
-      'icon': HugeIcon(icon: HugeIcons.strokeRoundedLibrary),
+          "Share your streak online to get 50 coins",
+      'icon':Image.asset("assets/images/person1.png", fit: BoxFit.contain),
       'coins': 50,
-      'progress': 0.0,
-      'actionLabel': 'Add',
-      'enabled': true,
-    },
-    {
-      'title': 'Add 3 subscriptions',
-      'desc':
-          "Keep track of every app you're paying for by adding them to your subscriptions.",
-      'icon': HugeIcon(icon: HugeIcons.strokeRoundedPackageAdd, size: 15),
-      'coins': 50,
-      'progress': 0.0,
-      'actionLabel': 'Add',
+      'progress': 1 / 3,
+      'actionLabel': 'Share',
       'enabled': true,
     },
 
+
     {
-      'title': 'Jotform – 50% Annual',
+      'title': 'Invite 5 friends to Bravoo',
       'desc':
-          "Discover what's possible with tech from coding and UI/UX to AI while growing your skills and potential.",
-      'icon': Image.asset("assets/images/mission.png", fit: BoxFit.cover),
-      'coins': 50,
-      'progress': 0.0,
-      'actionLabel': 'Get',
-      'enabled': true,
-    },
-    {
-      'title': 'Invite 3 Friends and Grab 200 Coins',
-      'desc':
-          "Bring your friends to Flowva, help them organize their workspace, and earn rewards.",
-      'icon': Image.asset("assets/images/pin.png", fit: BoxFit.cover),
-      'coins': 200,
+          "Invite 5 friends every month to play the Bravoo Jackpot and win up to 20,000 coins",
+      'icon': Image.asset("assets/images/person1.png", fit: BoxFit.contain),
+      'coins': 'x1',
       'progress': 1 / 3,
       'actionLabel': 'Invite',
       'enabled': true,
@@ -90,7 +71,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Missions',
+                  'Growth Missions',
                   style: GoogleFonts.manrope(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
@@ -122,11 +103,12 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                   ),
                 ],
               ),
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(14),
               child: Column(
+
                 children: [
                   Align(
-                    alignment: Alignment.topLeft,
+                    alignment: Alignment.center,
                     child: Text(
                       'Your Growth Begins With a Mission',
                       style: GoogleFonts.baloo2(
@@ -136,7 +118,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   SizedBox(
                     width: 59,
                     height: 59,
@@ -181,10 +163,10 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    "You're building great momentum with 4 of 7 missions completed so far!",
+                    "You’re building real momentum. Keep going! ",
                     textAlign: TextAlign.center,
                     style: GoogleFonts.manrope(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: Color(0xFF767676),
                     ),
@@ -200,11 +182,12 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
                           vertical: 12,
-                          horizontal: 12,
+                          horizontal: 8,
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
                           color: Colors.white.withOpacity(0.5),
+                          border: Border.all(color: Colors.black.withOpacity(0.08)),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.03),
@@ -222,7 +205,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                                   Text(
                                     'Unlock spins by completing missions',
                                     style: GoogleFonts.manrope(
-                                      fontSize: 12,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       color: Color(0xFF2B2B2B),
                                     ),
@@ -242,7 +225,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    '2 spins available, go to jackpot',
+                                    '1 spin available, go to jackpot',
                                     style: GoogleFonts.manrope(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
@@ -391,25 +374,6 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
 
             const SizedBox(height: 18),
 
-            // Category chips
-            SizedBox(
-              height: 42,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  const SizedBox(width: 2),
-                  _categoryChip('All'),
-                  const SizedBox(width: 8),
-                  _categoryChip('Growth'),
-                  const SizedBox(width: 8),
-                  _categoryChip('Partner'),
-
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 14),
-
             // Mission cards
             Column(
               children: missions.map((m) {
@@ -420,7 +384,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                     icon: m['icon'],
                     title: m['title'],
                     desc: m['desc'],
-                    coins: m['coins'],
+                    coins: m['coins'].toString(),
                     progress: (m['progress'] as double),
                     actionLabel: m['actionLabel'],
                     enabled: m['enabled'] as bool,
@@ -454,7 +418,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: Colors.black.withOpacity(0.25),
-                      
+
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -476,60 +440,22 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
     );
   }
 
-  Widget _categoryChip(String label) {
-    final bool selected = selectedCategory == label;
-    return GestureDetector(
-      onTap: () => setState(() => selectedCategory = label),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected ? Colors.white :null,
-          borderRadius: BorderRadius.circular(20),
-          border: selected ? Border.all(color: Colors.black.withOpacity(0.05)) :null ,
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
-                    blurRadius: 8,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : null,
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: GoogleFonts.manrope(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: selected ? const Color(0xFF5A2DFF) : Colors.black54,
-
-            ),
-
-
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _missionCard(
     BuildContext context, {
     required Widget icon,
     required String title,
     required String desc,
-    required int coins,
+    required String coins,
     required double progress,
     required String actionLabel,
     required bool enabled,
   }) {
-    final accent = const Color(0xFF8A3BFF);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.black.withOpacity(0.05)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.black.withOpacity(0.08)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -538,7 +464,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
           ),
         ],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      padding: const EdgeInsets.only(left: 5,top: 5,bottom: 5,right: 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         // mainAxisAlignment: MainAxisAlignment.center,
@@ -552,7 +478,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
               child: icon,
             ),
           ),
-          SizedBox(width: 10),
+          SizedBox(width: 5),
 
           // 🟢 Title, desc, and progress bar
           Expanded(
@@ -562,7 +488,7 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                 Text(
                   title,
                   style: GoogleFonts.baloo2(
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFFAB7A7A),
                   ),
@@ -571,82 +497,18 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                 Text(
                   desc,
                   style: GoogleFonts.manrope(
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF5F5F5F),
                   ),
                 ),
                 const SizedBox(height: 6),
-                Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Stack(
-                        children: [
-                          // Background color (track)
-                          Container(
-                            height: 15,
-                            decoration: BoxDecoration(
-                              color: actionLabel=="Add"?Color(0xFFF1F1F1):null,
-                              gradient: actionLabel=="Add"?null:LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  const Color(0xFFD9AEFF),
-                                  const Color(0xFF550AA9),
-                                ],
-                              ),
-                            ),
-                          ),
 
-                          // Gradient progress bar
-                          LayoutBuilder(
-                            builder: (context, constraints) {
-                              return Container(
-                                height: 15,
-                                width: constraints.maxWidth * progress,
-                                // width proportional to value
-                                decoration: BoxDecoration(
-                                  color: actionLabel=="Add"?Color(0xFFF1F1F1):null,
-                                  gradient: actionLabel=="Add"?null:LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      const Color(0xFFD9AEFF),
-                                      const Color(0xFF550AA9),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Positioned(
-                      left: 50,
-                      right: 50,
-                      top: -3,
-
-                      child: Center(
-                        child: Text(
-                          _progressTextFromValue(progress),
-                          style: GoogleFonts.baloo2(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color:actionLabel=="Add"? Color(0xFF5F5F5F):Colors.white.withOpacity(0.32),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
 
-          const SizedBox(width: 10),
+          // const SizedBox(width: 10),
 
           // 🟡 Trailing Widget
           Container(
@@ -680,10 +542,10 @@ class _MissionsTaskScreenState extends State<MissionsTaskScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
-                FlowvaButton.shortBallBlackButton(
+                // const SizedBox(height: 10),
+                FlowvaButton.purpleButton(
                   name: actionLabel,
-                  fontSize: 14,
+                  // fontSize: 14,
                 ),
               ],
             ),

@@ -11,16 +11,15 @@ class FirstScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const SizedBox(height: 180),
-         Image.asset("assets/images/first_slide.png",),
-          const Spacer(),
+          const SizedBox(height: 140),
+         Image.asset("assets/images/first_slide.png",fit: BoxFit.cover,filterQuality: FilterQuality.low,),
           Center(
             child: Text(
               "Grow through small \nmissions.",
               textAlign: TextAlign.center,
               style: GoogleFonts.manrope(
                 fontWeight: FontWeight.w700,
-                fontSize: 28,
+                fontSize: 30,
               ),
             ),
           ),
@@ -28,7 +27,7 @@ class FirstScreen extends StatelessWidget {
           Center(
             child: Text(
               "Level up your skills one mission at a time.",
-              style: GoogleFonts.manrope(fontSize: 12,fontWeight: FontWeight.w400, color: Colors.black54),
+              style: GoogleFonts.manrope(fontSize: 16,fontWeight: FontWeight.w400, color: Colors.black54),
             ),
           ),
           const SizedBox(height: 20),

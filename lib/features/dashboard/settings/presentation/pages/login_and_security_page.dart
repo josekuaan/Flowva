@@ -61,53 +61,7 @@ class _LoginAndSecurityScreenState extends State<LoginAndSecurityScreen> {
               );
             }
           ),
-          const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Primary Focus",
-                      style: GoogleFonts.manrope(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: Color(0xFF5F5F5F),
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      "Biometric",
-                      style: GoogleFonts.manrope(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF191919),
-                      ),
-                    ),
-                  ],
-                ),
-                Transform.scale(
-                  scale: 0.8,
-                  child: CupertinoSwitch(
-                    value: biometricEnabled,
-                    onChanged: (v) => setState(() => biometricEnabled = v),
-                  
-                  
-                    // activeTrackColor: Colors.white,
-                    activeTrackColor: Color(0xFF9013FE),             // background when off
-                  ),
-                )
 
-              ],
-            ),
-          ),
 
           const SizedBox(height: 16),
 
@@ -154,7 +108,7 @@ class _LoginAndSecurityScreenState extends State<LoginAndSecurityScreen> {
                     Text(
                       "Deactivate your account",
                       style: GoogleFonts.manrope(
-                        fontSize: 14,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF191919),
                       ),
@@ -163,7 +117,7 @@ class _LoginAndSecurityScreenState extends State<LoginAndSecurityScreen> {
                     Text(
                       "This action cannot be undone",
                       style: GoogleFonts.manrope(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: Color(0xFF5F5F5F),
                       ),
@@ -184,7 +138,7 @@ class _LoginAndSecurityScreenState extends State<LoginAndSecurityScreen> {
                   child: Text(
                     "Deactivate",
                     style: GoogleFonts.manrope(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: Color(0xFFB60000),
                     ),
@@ -212,7 +166,7 @@ class SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: GoogleFonts.manrope(
-          fontSize: 14,
+          fontSize: 16,
           fontWeight: FontWeight.w600,
           color: Color(0xFF767676),
         ),
@@ -250,7 +204,7 @@ class CustomTile extends StatelessWidget {
         title: Text(
           title,
           style: GoogleFonts.manrope(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
             color: Color(0xFF191919),
           ),
@@ -259,7 +213,7 @@ class CustomTile extends StatelessWidget {
             ? Text(
                 subtitle!,
                 style: GoogleFonts.manrope(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: Color(0xFF5F5F5F),
                 ),

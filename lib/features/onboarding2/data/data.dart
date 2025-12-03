@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 List<Map<String, dynamic>> options1 = [
   {
-    "icon": "assets/images/plier.png",
-    "label": "Organize my work \ntool",
+    "icon": "assets/images/discover.png",
+    "label": "Complete new \nmissions",
   },
   {
-    "icon": "assets/images/discover.png",
-    "label": "Discover new \ntool",
+    "icon": "assets/images/plier.png",
+    "label": "Level up my \ntech skill",
   },
   {
     "icon": "assets/images/coins.png",

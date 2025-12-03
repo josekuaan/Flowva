@@ -51,49 +51,42 @@ class _ThirdScreenState extends State<ThirdScreen>  with SingleTickerProviderSta
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const SizedBox(height: 100),
-
-          /// ✅ First Image (slides from left)
-          // SlideTransition(
-          //   position: _leftSlide,
-          //   child:
-          // ),
-          Image.asset("assets/images/two_50.png"),
-          Image.asset("assets/images/row_50.png"),
-          /// ✅ Second Image (slides from right)
-          // SlideTransition(
-          //   position: _rightSlide,
-          //   child: ,
-          // ),
-
-          const Spacer(),
-
-          /// Title
-          Center(
-            child: Text(
-              "Your efforts unlock real \nperks.",
-              textAlign: TextAlign.center,
-              style: GoogleFonts.manrope(
-                fontWeight: FontWeight.w700,
-                fontSize: 28,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 180),
+        
+        
+            Image.asset("assets/images/third_slide.png"),
+        
+        
+            const SizedBox(height: 40),
+        
+            /// Title
+            Center(
+              child: Text(
+                "Your efforts unlock \nreal perks.",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.manrope(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 30,
+                ),
               ),
             ),
-          ),
-
-          const SizedBox(height: 8),
-
-          /// Subtitle
-          Center(
-            child: Text(
-              "Yes we reward your productivity.",
-              style: GoogleFonts.manrope(fontSize: 12, color: Colors.black54),
+        
+            const SizedBox(height: 8),
+        
+            /// Subtitle
+            Center(
+              child: Text(
+                "Cash out with gift cards and real rewards.",
+                style: GoogleFonts.manrope(fontSize: 16, color: Colors.black54),
+              ),
             ),
-          ),
-          const SizedBox(height: 20),
-        ],
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }

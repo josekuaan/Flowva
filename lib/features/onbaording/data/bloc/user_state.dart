@@ -29,21 +29,23 @@ class Updating extends UserState{
 }
 
 class UserSuccess extends UserState {
-   UserProfile? userProfile;
+  final AppBaseResponse appBaseResponse;
 
-  UserSuccess({this.userProfile});
-  copyWith({
-    UserProfile? userProfile,
-  }){
+  UserSuccess(this.appBaseResponse);
 
-    return UserSuccess()..userProfile = userProfile ?? this.userProfile;
+  @override
+  // TODO: implement props
+  List<Object?> get props =>[appBaseResponse];
+}
+class UserProfileSuccess extends UserState {
+  final UserProfile userProfile;
 
-  }
+  UserProfileSuccess(this.userProfile);
+
   @override
   // TODO: implement props
   List<Object?> get props =>[userProfile];
 }
-
 class UploadSuccess extends UserState {
   final String imageUrl;
 
@@ -72,18 +74,4 @@ class LoginRequested extends UserEvent {
   final String password;
 
   LoginRequested(this.email, this.password);
-}
-
-class UserProfileSuccess {
-  UserProfile? userProfile;
-
-  UserProfileSuccess({this.userProfile});
-  copyWith({
-    UserProfile? userProfile,
-  }){
-
-    return UserProfileSuccess()..userProfile = userProfile ?? this.userProfile;
-
-  }
-
 }

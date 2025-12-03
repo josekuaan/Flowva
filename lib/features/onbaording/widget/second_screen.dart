@@ -60,9 +60,9 @@ class _SecondScreenState extends State<SecondScreen> with TickerProviderStateMix
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: ListView(
+      child: Column(
         children: [
-          const SizedBox(height: 30),
+          const SizedBox(height: 150),
           Image.asset("assets/images/second_slide.png",),
           // Card 1
           // buildCard(
@@ -116,7 +116,7 @@ class _SecondScreenState extends State<SecondScreen> with TickerProviderStateMix
             child: Text(
               "Turn progress into \nrewards.",
               style: GoogleFonts.manrope(
-                fontSize: 28,
+                fontSize: 30,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF191919),
               ),
@@ -129,7 +129,7 @@ class _SecondScreenState extends State<SecondScreen> with TickerProviderStateMix
               "Make daily actions count for real skill-building.",
               textAlign: TextAlign.center,
               style: GoogleFonts.manrope(
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: FontWeight.w400,
                 color: Colors.black54,
               ),

@@ -1,351 +1,512 @@
-
+import 'package:flowva/features/common/custom_success.dart';
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flowva/features/common/flowva_colors.dart';
+import 'package:flowva/features/common/ui_tool_mixin/ui_tool_mixin.dart';
 import 'package:flowva/features/dashboard/earn/presentation/pages/badge_page.dart';
 import 'package:flowva/features/dashboard/home/widget/leader_board.dart';
+import 'package:flowva/features/mission/data/bloc/mission_cubit.dart';
+import 'package:flowva/features/mission/data/model/rewards_summary_response.dart';
+import 'package:flowva/features/mission/data/model/streak_response.dart';
+import 'package:flowva/features/onbaording/data/bloc/user_cubit.dart';
+import 'package:flowva/features/onbaording/data/model/user_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 import 'leaderboard_widget.dart';
 
-class EarnOverviewScreen extends StatelessWidget {
+class EarnOverviewScreen extends StatefulWidget {
   const EarnOverviewScreen({super.key});
 
   @override
+  State<EarnOverviewScreen> createState() => _EarnOverviewScreenState();
+}
+
+class _EarnOverviewScreenState extends State<EarnOverviewScreen>
+    with UIToolMixin {
+  late MissionCubit missionCubit;
+  late UserCubit userCubit;
+  UserProfile userProfile = UserProfile();
+  final List<String> days = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  final List<String> quotes = [
+        "Rest, reset, then rise again."
+        "Consistency is louder than motivation."
+        "Tiny wins make tomorrow lighter."
+        "Showed up today? That's progress."
+        "Momentum feels good, doesn't it?"
+        "Progress loves consistency."
+  ];
+  List<RewardsSummary> rewardsSummary = [];
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    userCubit = UserCubit();
+    missionCubit = MissionCubit();
+    userCubit.fetchUserProfile();
+    missionCubit.fetchStreak();
+    missionCubit.fetchAllUsersReward();
+    super.initState();
+  }
+
+  bool init = true;
+  StreakResponse streaks = StreakResponse();
+
+  @override
   Widget build(BuildContext context) {
-    return ListView(
-      shrinkWrap: true,
-      padding: EdgeInsets.only(top: 16),
-      children: [
-        // Flowva Points Earned Card
-        _pointsCard(),
-
-        const SizedBox(height: 20),
-
-        // Missions Card
-        _missionCard(),
-
-        const SizedBox(height: 20),
-
-        // Streak Section
-        _streakCard(),
-
-        const SizedBox(height: 20),
-
-        // Badges Section
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Badges",
-              style: GoogleFonts.manrope(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            GestureDetector(
-              onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (ctx)=>BadgesScreen())),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 15,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(50),
-                  border: Border.all(color: Color(0xFFE9E9E9)),
-                ),
-                child: Text(
-                  "See more",
-                  style: GoogleFonts.manrope(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF191919),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        SizedBox(
-          height: 80,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              Image.asset(
-                "assets/images/reward_scholar.png",
-
-                fit: BoxFit.fitHeight,
-              ),
-              Image.asset(
-                "assets/images/reward_sci.png",
-                fit: BoxFit.fitHeight,
-              ),
-              Image.asset(
-                "assets/images/hidden_reward.png",
-                height: 50,
-              ),
-              Image.asset(
-                "assets/images/hidden_reward.png",
-                height: 50,
-              ),
-              Image.asset(
-                "assets/images/hidden_reward.png",
-                height: 50,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        Center(
-          child: Text(
-            "Your badges tell your story.",
-            style: GoogleFonts.manrope(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFFA5A5A5),
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-        Container(
-          width: double.infinity,
-          height: 330,
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.04),
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.only(top: 20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Your referral link',
-                    style: GoogleFonts.manrope(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<MissionCubit, MissionState>(
+          bloc: missionCubit,
+          listener: (context, state) {
+            print(state);
+            if (state is StreakLoading) {
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                barrierColor: Colors.black.withOpacity(0.3),
+                builder: (_) => Center(
+                  child: Container(
+                    height: 400,
+                    alignment: Alignment.center,
+                    child: const CircularProgressIndicator(
+                      backgroundColor: Color(0xff828282),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Color(0xFF9013FE),
+                      ),
+                      strokeCap: StrokeCap.round,
                     ),
                   ),
-                  SizedBox(width: 8),
-                  Image.asset(
-                      "assets/images/copy.png"),
-                ],
-              ),
-              SizedBox(height: 8),
-              // Referral link pill
-              GestureDetector(
-                onTap: () {
-                  Clipboard.setData(
-                    const ClipboardData(text: 'https://flowva.ref.12419'),
-                  );
-                },
-                child: Container(
-                  width: 250,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: kBackground,
-                    borderRadius: BorderRadius.circular(28),
-                    boxShadow: [
-                      BoxShadow(
-                        color: kPurple.withOpacity(0.12),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children:  [
-                      Icon(Icons.link, size: 18, color: kPurple),
-                      SizedBox(width: 8),
-                      Text(
-                        'https://flowva.ref.12419',
-                        style: GoogleFonts.manrope(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: kPurple,
-                        ),
+                ),
+              );
+            }
+            if (state is StreakLoaded) {
+              streaks = state.streakResponse;
+            }
+            if (state is RewardLoaded) {
+              rewardsSummary = state.rewardsSummaryResponse.rewardsSummary!;
 
-                      ),
-                    ],
-                  ),
+              setState(() {});
+            }
+            if (state is CheckedIn) {
+              streaks = state.streakResponse;
+              Navigator.pop(context);
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                barrierColor: Colors.transparent,
+                backgroundColor: Colors.transparent,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                ),
+                builder: (_) => CustomSuccess(
+                  title: "Awesome! ✨",
+                  bodyText: quotes[streaks.currentStreak!],
+                  b_text1:"Done"
+                ),
+              );
+              setState(() {});
+            }
+            if (state is MissionFailed) {
+              setState(() {
+                init = false;
+              });
+            }
+            if (state is CheckInFailed) {
+              Navigator.pop(context);
+              showMessage(
+                state.err,
+                context,
+                color: Colors.white,
+                styleColor: Colors.black,
+                iconColor: Colors.red,
+                status: true,
+              );
+            }
+          },
+        ),
+        BlocListener<UserCubit, UserState>(
+          bloc: userCubit,
+          listener: (context, state) {
+            if (state is UserProfileSuccess) {
+              setState(() {
+                init = false;
+              });
+              setState(() {
+                userProfile = state.userProfile;
+              });
+              print(userProfile.toJson());
+            }
+          },
+        ),
+      ],
+      child: init
+          ? Center(
+              child: Container(
+                height: 400,
+                alignment: Alignment.center,
+                child: const CircularProgressIndicator(
+                  backgroundColor: Color(0xff828282),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF9013FE)),
+                  strokeCap: StrokeCap.round,
                 ),
               ),
-              const SizedBox(height: 14),
+            )
+          : ListView(
+              shrinkWrap: true,
+              padding: EdgeInsets.only(top: 16),
+              children: [
+                // Flowva Points Earned Card
+                _pointsCard(),
 
-              Container(
-                width: double.infinity,
-                height: 220,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
+                const SizedBox(height: 20),
+
+                // Missions Card
+                _missionCard(),
+
+                const SizedBox(height: 20),
+
+                // Streak Section
+                _streakCard(
+                  apply: () {
+                    missionCubit.claimStreakToday();
+                  },
+                ),
+
+                const SizedBox(height: 20),
+
+                // Badges Section
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Badges",
+                      style: GoogleFonts.manrope(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (ctx) => BadgesScreen()),
+                      ),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(50),
+                          border: Border.all(color: Color(0xFFE9E9E9)),
+                        ),
+                        child: Text(
+                          "See more",
+                          style: GoogleFonts.manrope(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF191919),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                child: Column(
-                  children: [
-                    FlowvaButton.blueButton(
-                      name: "Share Referral Link",
-                      color: Colors.white,
-                      icon: Image.asset("assets/images/share.png", color: Colors.white),
-                    ),
-                    const SizedBox(height: 20),
-                    // Progress row
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // coin circle
-                        Image.asset("assets/images/one_50.png", height: 50),
-                        const SizedBox(width: 12),
-                        // center column with next unlock and progress
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Next Unlock :',
-                                style: GoogleFonts.manrope(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    '1000',
-                                    style: GoogleFonts.manrope(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: kPurple,
-                                    ),
-                                  ),
+                const SizedBox(height: 12),
 
-                                  RichText(
-                                    text: TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: "1 ",
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 16,
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: "/10",
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 12,
-                                            color: Colors.grey,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                SizedBox(
+                  height: 80,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      Image.asset(
+                        "assets/images/reward_scholar.png",
+
+                        fit: BoxFit.fitHeight,
+                      ),
+                      Image.asset(
+                        "assets/images/reward_sci.png",
+                        fit: BoxFit.fitHeight,
+                      ),
+                      Image.asset(
+                        "assets/images/hidden_reward.png",
+                        height: 50,
+                      ),
+                      Image.asset(
+                        "assets/images/hidden_reward.png",
+                        height: 50,
+                      ),
+                      Image.asset(
+                        "assets/images/hidden_reward.png",
+                        height: 50,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Center(
+                  child: Text(
+                    "Your badges tell your story.",
+                    style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFA5A5A5),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  width: double.infinity,
+                  height: 330,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.04),
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 16,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.only(top: 20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Your referral link',
+                            style: GoogleFonts.manrope(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ),
+                          SizedBox(width: 8),
+                          Image.asset("assets/images/copy.png"),
+                        ],
+                      ),
+                      SizedBox(height: 8),
+                      // Referral link pill
+                      GestureDetector(
+                        onTap: () {
+                          Clipboard.setData(
+                            ClipboardData(text: '${userProfile.referralCode}'),
+                          );
+                        },
+                        child: Container(
+                          width: 300,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: kBackground,
+                            borderRadius: BorderRadius.circular(28),
+                            boxShadow: [
+                              BoxShadow(
+                                color: kPurple.withOpacity(0.12),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 8.0),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: LinearProgressIndicator(
-                                    minHeight: 8,
-                                    value: 0.6, // 1 / 10 shown in screenshot
-                                    backgroundColor: kLightGray,
-                                    valueColor: AlwaysStoppedAnimation(kPurple),
-                                  ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.link, size: 18, color: kPurple),
+                              SizedBox(width: 8),
+                              Text(
+                                'https://bravoo.com?ref=${userProfile.referralCode}',
+                                style: GoogleFonts.manrope(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: kPurple,
                                 ),
                               ),
                             ],
                           ),
                         ),
+                      ),
+                      const SizedBox(height: 14),
 
-                        // right fraction
-                      ],
-                    ),
-                    SizedBox(height: 25),
-                    // you referred row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
+                      Container(
+                        width: double.infinity,
+                        height: 220,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 16,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        child: Column(
                           children: [
-                            Text(
-                              'You referred',
-                              style: GoogleFonts.manrope(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black,
+                            FlowvaButton.blueButton(
+                              name: "Share Referral Link",
+                              color: Colors.white,
+                              icon: Image.asset(
+                                "assets/images/share.png",
+                                color: Colors.white,
                               ),
                             ),
-                            SizedBox(width: 8),
-                            Icon(
-                              Icons.info_outline,
-                              size: 18,
-                              color: Colors.black38,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children:  [
-                            Image.asset("assets/images/user.png"),
-                            SizedBox(width: 6),
-                            Text(
-                              '0',
-                              style: GoogleFonts.manrope(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF191919),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        LeaderboardPage(),
-        const SizedBox(height: 20),
+                            const SizedBox(height: 20),
+                            // Progress row
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                // coin circle
+                                Image.asset(
+                                  "assets/images/one_50.png",
+                                  height: 50,
+                                ),
+                                const SizedBox(width: 12),
+                                // center column with next unlock and progress
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'First 10 referrals :',
+                                        style: GoogleFonts.manrope(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          // Text(
+                                          //   '${userProfile.referralCount}',
+                                          //   style: GoogleFonts.manrope(
+                                          //     fontSize: 14,
+                                          //     fontWeight: FontWeight.w700,
+                                          //     color: kPurple,
+                                          //   ),
+                                          // ),
+                                          RichText(
+                                            text: TextSpan(
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      "${userProfile.referralCount} ",
+                                                  style: GoogleFonts.manrope(
+                                                    fontSize: 16,
+                                                    color: kPurple,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text: "/1000",
+                                                  style: GoogleFonts.manrope(
+                                                    fontSize: 12,
+                                                    color: Colors.grey,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 8.0,
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                          child: LinearProgressIndicator(
+                                            minHeight: 8,
+                                            value:
+                                                (userProfile.referralCount ??
+                                                    0) /
+                                                10, // 1 / 10 shown in screenshot
+                                            backgroundColor: kLightGray,
+                                            valueColor: AlwaysStoppedAnimation(
+                                              kPurple,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
 
-      ],
+                                // right fraction
+                              ],
+                            ),
+                            SizedBox(height: 25),
+                            // you referred row
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      'You referred',
+                                      style: GoogleFonts.manrope(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    SizedBox(width: 8),
+                                    Icon(
+                                      Icons.info_outline,
+                                      size: 18,
+                                      color: Colors.black38,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    Image.asset("assets/images/user.png"),
+                                    SizedBox(width: 6),
+                                    Text(
+                                      '0',
+                                      style: GoogleFonts.manrope(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFF191919),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                rewardsSummary.isNotEmpty &&rewardsSummary.length>2? LeaderboardPage(rewardsSummary: rewardsSummary):Container(),
+                const SizedBox(height: 20),
+              ],
+            ),
     );
   }
+
   // 🔹 Points Card
   Widget _pointsCard() {
     return Container(
@@ -364,11 +525,11 @@ class EarnOverviewScreen extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            "Flowva Points Earned",
-            style: GoogleFonts.manrope(
+            "Total Coin Earned",
+            style: GoogleFonts.baloo2(
               fontWeight: FontWeight.w700,
-              fontSize: 14,
-              color: Colors.black,
+              fontSize: 22,
+              color: Color(0xFF70403E),
             ),
           ),
           const SizedBox(height: 8),
@@ -379,7 +540,7 @@ class EarnOverviewScreen extends StatelessWidget {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: "2,214",
+                  text: "${userProfile.totalPoints}",
                   style: GoogleFonts.manrope(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -387,7 +548,7 @@ class EarnOverviewScreen extends StatelessWidget {
                   ),
                 ),
                 TextSpan(
-                  text: "/ 3,000",
+                  text: "/ ${userProfile.basePoints}",
                   style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -402,7 +563,9 @@ class EarnOverviewScreen extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: LinearProgressIndicator(
-              value: 2214 / 3000,
+              value:
+                  (userProfile.totalPoints ?? 0) /
+                  (userProfile.basePoints ?? 5000)!,
               minHeight: 8,
               backgroundColor: Colors.grey[200],
               valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFA259FF)),
@@ -413,19 +576,11 @@ class EarnOverviewScreen extends StatelessWidget {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: "786 more to unlock:",
+                  text: "Just 1,386 coins until your next win!",
                   style: GoogleFonts.manrope(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF4A4A4A),
-                  ),
-                ),
-                TextSpan(
-                  text: "Explorer Badge ✨",
-                  style: GoogleFonts.manrope(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
                   ),
                 ),
               ],
@@ -487,7 +642,7 @@ class EarnOverviewScreen extends StatelessWidget {
                         // ],
                       ),
                       child: Text(
-                        "+ 450",
+                        "\$\$\$",
                         style: GoogleFonts.manrope(
                           fontWeight: FontWeight.w700,
                           fontSize: 10,
@@ -509,15 +664,15 @@ class EarnOverviewScreen extends StatelessWidget {
                 Text(
                   "Growth Missions",
                   style: GoogleFonts.manrope(
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.black,
                   ),
                 ),
                 Text(
-                  "Try Reclaim today.",
+                  " 👉 Tap to explore more missions",
                   style: GoogleFonts.manrope(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF5F5F5F),
                   ),
@@ -538,9 +693,9 @@ class EarnOverviewScreen extends StatelessWidget {
   }
 
   // 🔹 Streak Section
-  Widget _streakCard() {
+  Widget _streakCard({required Function? apply}) {
     return Container(
-      height: 493,
+      height: 408,
       decoration: BoxDecoration(
         color: Color(0xFFF6EDFE),
         borderRadius: BorderRadius.circular(18),
@@ -560,7 +715,7 @@ class EarnOverviewScreen extends StatelessWidget {
           const Text("🔥", style: TextStyle(fontSize: 40)),
           const SizedBox(height: 4),
           Text(
-            "5-Days Streak",
+            "${streaks.currentStreak ?? "0"}-Days Streak",
             style: GoogleFonts.manrope(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -568,9 +723,9 @@ class EarnOverviewScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            "You’ve checked in 4 days straight. Keep it flowing!",
+            "You’ve checked in ${streaks.currentStreak ?? "0"} days straight. Keep it going!",
             style: GoogleFonts.manrope(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Color(0xFF767676),
             ),
@@ -581,35 +736,43 @@ class EarnOverviewScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
-                  .map(
-                    (day) => Column(
+              children: days.map((day) {
+                List<String> weekStartingSunday = days.reversed
+                    .take(streaks.currentStreak ?? 0)
+                    .toList();
+                return Column(
                   children: [
-                    Text(day),
+                    Text(
+                      day,
+                      style: GoogleFonts.manrope(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    ["We", "Th", "Fr", "Sa"].contains(day)
+                    weekStartingSunday.contains(day)
                         ? Icon(
-                      Icons.check_circle,
+                            Icons.check_circle,
 
-                      size: 22,
-                      color: Color(0xFFFF8687),
-                    )
-                        : ["Su"].contains(day)
+                            size: 22,
+                            color: Color(0xFFFF8687),
+                          )
+                        : ["Sun"].contains(day)
                         ? Text("🔥", style: TextStyle(fontSize: 22))
                         : Icon(
-                      Icons.circle_outlined,
-                      size: 22,
-                      color: Color(0xFFA5A5A5),
-                    ),
+                            Icons.circle_outlined,
+                            size: 22,
+                            color: Color(0xFFA5A5A5),
+                          ),
                   ],
-                ),
-              )
-                  .toList(),
+                );
+              }).toList(),
             ),
           ),
           Container(
             width: double.infinity,
-            height: 280,
+            height: 200,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(18),
@@ -632,6 +795,7 @@ class EarnOverviewScreen extends StatelessWidget {
                     icon: HugeIcons.strokeRoundedTickDouble02,
                     color: Colors.white,
                   ),
+                  apply: apply,
                 ),
                 const SizedBox(height: 5),
                 FlowvaButton.whiteButton(
@@ -640,88 +804,12 @@ class EarnOverviewScreen extends StatelessWidget {
                   icon: HugeIcon(
                     icon: HugeIcons.strokeRoundedShare08,
                     color: Colors.black,
-                    size: 18,
+                    size: 20,
                   ),
                 ),
-                Divider(height: 30, color: Colors.black.withOpacity(0.07)),
-                // Progress row
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    // coin circle
-                    // Image.asset("assets/images/one_50.png", height: 50),
-                    // const SizedBox(width: 12),
-                    // center column with next unlock and progress
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '5 days unlock bonus:',
-                            style: GoogleFonts.manrope(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF2B2B2B),
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '+120 points',
-                                style: GoogleFonts.manrope(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF6B16CA),
-                                ),
-                              ),
 
-                              RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: "50",
-                                      style: GoogleFonts.manrope(
-                                        fontSize: 16,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: "/100%",
-                                      style: GoogleFonts.manrope(
-                                        fontSize: 12,
-                                        color: Colors.grey,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8.0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: LinearProgressIndicator(
-                                minHeight: 8,
-                                value: 0.6, // 1 / 10 shown in screenshot
-                                backgroundColor: Color(0xFFF1F1F1),
-                                valueColor: AlwaysStoppedAnimation(
-                                  Color(0xFFA259FF),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Image.asset("assets/images/reward_7.png", height: 50),
-                    // right fraction
-                  ],
-                ),
+                // Divider(height: 30, color: Colors.black.withOpacity(0.07)),
+                // Progress row
               ],
             ),
           ),
@@ -810,7 +898,7 @@ class ProgressTrack extends StatelessWidget {
                       Positioned(
                         top: 28 - (markerSize / 2) + (trackHeight / 2),
                         left:
-                        trackLeft +
+                            trackLeft +
                             (markerPositions[i].clamp(0.0, 1.0) * trackWidth) -
                             (markerSize / 2),
                         child: _buildMarker(
@@ -879,35 +967,7 @@ class ProgressTrack extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        // gradient: isActive
-        //     ? LinearGradient(
-        //   colors: [const Color(0xFFB58BFF), const Color(0xFF9B6BFF)],
-        //   begin: Alignment.topLeft,
-        //   end: Alignment.bottomRight,
-        // )
-        //     : LinearGradient(
-        //   colors: [Colors.white, Colors.grey.shade100],
-        //   begin: Alignment.topLeft,
-        //   end: Alignment.bottomRight,
-        // ),
-        // boxShadow: [
-        //   if (isActive)
-        //     BoxShadow(
-        //       color: const Color(0xFFB58BFF).withOpacity(0.25),
-        //       blurRadius: 12,
-        //       offset: const Offset(0, 6),
-        //     )
-        //   else
-        //     BoxShadow(
-        //       color: Colors.black.withOpacity(0.03),
-        //       blurRadius: 8,
-        //       offset: const Offset(0, 4),
-        //     ),
-        // ],
-        // border: Border.all(color: Colors.white, width: 2),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle),
       alignment: Alignment.center,
       child: Text(emoji, style: TextStyle(fontSize: size * 0.5)),
     );

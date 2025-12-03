@@ -64,10 +64,11 @@ class _ProfilePageState extends State<ProfilePage> {
         leadingWidth: 120,
         actions: [
           GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (ctx) => SettingsPage()),
-            ),
+            onTap: () =>
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (ctx) => SettingsPage()),
+                ),
             child: Padding(
               padding: const EdgeInsets.only(right: 16.0),
               child: HugeIcon(
@@ -85,924 +86,647 @@ class _ProfilePageState extends State<ProfilePage> {
         child: BlocListener<UserCubit, UserState>(
           bloc: userCubit,
           listener: (context, state) {
-            if (state is UserSuccess) {
+            if (state is UserProfileSuccess) {
               setState(() {
                 init = false;
               });
 
-              userProfile = state.userProfile!;
+              userProfile = state.userProfile;
             }
           },
           child: init
               ? Container(
-                  height: 400,
-                  alignment: Alignment.center,
-                  child: const CircularProgressIndicator(
-                    backgroundColor: Color(0xff828282),
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFF9013FE),
-                    ),
-                    strokeCap: StrokeCap.round,
-                  ),
-                )
+            height: 400,
+            alignment: Alignment.center,
+            child: const CircularProgressIndicator(
+              backgroundColor: Color(0xff828282),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                Color(0xFF9013FE),
+              ),
+              strokeCap: StrokeCap.round,
+            ),
+          )
               : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+            // Profile Section
+            Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 85,
+                width: 85,
+                child: Stack(
                   children: [
-                    // Profile Section
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 85,
-                          width: 85,
-                          child: Stack(
-                            children: [
-                              Container(
-                                height: 71,
-                                width: 71,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFC0E9FC),
-                                  shape: BoxShape.circle,
-                                ),
-                                clipBehavior: Clip.hardEdge,
-                                child: Image.network(userProfile.profilePic!),
-                              ),
-
-                              Positioned(
-                                top: 2,
-                                // bottom: -13,
-                                right: 10,
-                                child: Container(
-                                  padding: EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(15),
-                                    border: Border.all(
-                                      color: Colors.black.withOpacity(0.2),
-                                    ),
-                                  ),
-                                  child: HugeIcon(
-                                    icon: HugeIcons.strokeRoundedEdit03,
-                                    strokeWidth: 2.5,
-                                    size: 12,
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                // top: 10,
-                                bottom: -5,
-                                right: 4,
-                                child: Image.asset(
-                                  "assets/images/badge.png",
-                                  height: 42,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        Text(
-                          userProfile.name.toString(),
-                          style: GoogleFonts.manrope(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          userProfile.interest ??'',
-                          style: GoogleFonts.manrope(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF767676),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-
                     Container(
-                      // width: double.infinity,
-                      width: 200,
-                      padding: EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+                      height: 71,
+                      width: 71,
                       decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.black.withOpacity(0.1),
-                        ),
-                        borderRadius: BorderRadius.circular(50),
+                        color: Color(0xFFC0E9FC),
+                        shape: BoxShape.circle,
                       ),
-                      child: ShaderMask(
-                        shaderCallback: (bounds) =>
-                            LinearGradient(
-                              colors: [Color(0xFF9013FE), Color(0xFFFF8687)],
-                            ).createShader(
-                              Rect.fromLTWH(0, 0, bounds.width, bounds.height),
-                            ),
-                        blendMode: BlendMode.srcIn,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                "Top 24 on Global Leaderboard",
-                                style: GoogleFonts.manrope(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF9013FE),
-                                ),
-                              ),
-                            ),
-                            HugeIcon(
-                              icon: HugeIcons.strokeRoundedArrowUpRight03,
+                      clipBehavior: Clip.hardEdge,
+                      child: Image.network(
+                        userProfile.profilePic!, fit: BoxFit.fill,),
+                    ),
 
-                              size: 15,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 30),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Column(
-                          children: [
-                            Text(
-                              userProfile.totalPoints.toString(),
-                              style: GoogleFonts.manrope(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF9013FE),
-                              ),
-                            ),
-                            Text(
-                              "Points",
-                              style: GoogleFonts.manrope(
-                                fontSize: 8,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFA5A5A5),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          height: 40,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Colors.black.withOpacity(0.08),
-                            ),
-                          ),
-                        ),
-                        Column(
-                          children: [
-                            Text(
-                              userProfile.stack!.length.toString(),
-                              style: GoogleFonts.manrope(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              "Tools Saved",
-                              style: GoogleFonts.manrope(
-                                fontSize: 8,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFA5A5A5),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          height: 40,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Colors.black.withOpacity(0.08),
-                            ),
-                          ),
-                        ),
-                        Column(
-                          children: [
-                            Text(
-                        userProfile.stack!.length.toString(),
-                              style: GoogleFonts.manrope(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              "Stacks Created",
-                              style: GoogleFonts.manrope(
-                                fontSize: 8,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFA5A5A5),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        LimitedBox(
-                          maxWidth: 270,
-                          child: FlowvaButton.blueButton(
-                            apply: () => Navigator.push(
+                    Positioned(
+                      top: 2,
+                      // bottom: -13,
+                      right: 10,
+                      child: GestureDetector(
+                        onTap: () =>
+                            Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (ctx) => EditProfilePage(
-                                    userProfile: userProfile
-                                ),
+                                builder: (ctx) =>
+                                    EditProfilePage(
+                                        userProfile: userProfile
+                                    ),
                               ),
-                            ),
-                            name: "Edit Profile",
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(width: 2),
-
-                        LimitedBox(
-                          maxWidth: 88,
-                          maxHeight: 60,
-                          child: FlowvaButton.arrowShortWhiteButton(
-                            icon: HugeIcon(
-                              icon: HugeIcons.strokeRoundedShare08,
-                              color: Colors.black,
-                              size: 20,
-                            ),
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10),
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 20,
-                      ),
-                      decoration: BoxDecoration(
-                        color: kCard,
-                        border: Border.all(
-                          width: 0.5,
-                          color: Colors.black.withOpacity(0.2),
-                        ),
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 20,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "We’d like to hear from you, James",
-                            style: GoogleFonts.manrope(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            "Tell us how we can do to make your experience better.",
-                            style: GoogleFonts.manrope(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF5F5F5F),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Container(
-                            width: double.infinity,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 13,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.black.withOpacity(0.1),
-                              ),
-                              borderRadius: BorderRadius.circular(50),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Submit Feedback",
-                                style: GoogleFonts.manrope(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF9013FE),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // My Tools Section
-                    Text(
-                      "My Tools",
-                      style: GoogleFonts.manrope(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        for (var tool in [
-                          "figmab.png",
-                          "framerb.png",
-                          "githubb.png",
-                          "canvasb.png",
-                        ])
-                          Image.asset("assets/images/$tool", height: 52),
-                        Container(
-                          padding: EdgeInsets.all(18),
+                            ).then((v) {
+                              print(v);
+                              userCubit.fetchUserProfile();
+                            }),
+                        child: Container(
+                          padding: EdgeInsets.all(5),
                           decoration: BoxDecoration(
-                            color: Color(0xFFF1F1F1),
-                            borderRadius: BorderRadius.circular(50),
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(15),
                             border: Border.all(
-                              width: 0.5,
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withOpacity(0.2),
                             ),
                           ),
                           child: HugeIcon(
-                            icon: HugeIcons.strokeRoundedArrowRight02,
-                            color: Colors.black,
-                            size: 20,
+                            icon: HugeIcons.strokeRoundedEdit03,
+                            strokeWidth: 2.5,
+                            size: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      // top: 10,
+                      bottom: -5,
+                      right: 4,
+                      child: Image.asset(
+                        "assets/images/badge.png",
+                        height: 42,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              Text(
+                userProfile.name.toString(),
+                style: GoogleFonts.manrope(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                userProfile.bio ?? '',
+                style: GoogleFonts.manrope(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF767676),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+
+          Container(
+            // width: double.infinity,
+            width: 200,
+            padding: EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Colors.black.withOpacity(0.1),
+              ),
+              borderRadius: BorderRadius.circular(50),
+            ),
+            child: ShaderMask(
+              shaderCallback: (bounds) =>
+                  LinearGradient(
+                    colors: [Color(0xFF9013FE), Color(0xFFFF8687)],
+                  ).createShader(
+                    Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                  ),
+              blendMode: BlendMode.srcIn,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Text(
+                      "Top 24 on Global Leaderboard",
+                      style: GoogleFonts.manrope(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF9013FE),
+                      ),
+                    ),
+                  ),
+                  HugeIcon(
+                    icon: HugeIcons.strokeRoundedArrowUpRight03,
+
+                    size: 15,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                children: [
+                  Text(
+                    userProfile.totalPoints.toString(),
+                    style: GoogleFonts.manrope(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF9013FE),
+                    ),
+                  ),
+                  Text(
+                    "Coins",
+                    style: GoogleFonts.manrope(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFA5A5A5),
+                    ),
+                  ),
+                ],
+              ),
+              Container(
+                height: 40,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: Colors.black.withOpacity(0.08),
+                  ),
+                ),
+              ),
+              Column(
+                children: [
+                  Text(
+                    "0",
+                    style: GoogleFonts.manrope(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Text(
+                    "Mission completed",
+                    style: GoogleFonts.manrope(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFA5A5A5),
+                    ),
+                  ),
+                ],
+              ),
+              Container(
+                height: 40,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: Colors.black.withOpacity(0.08),
+                  ),
+                ),
+              ),
+              Column(
+                children: [
+                  Text(
+                    "0",
+                    style: GoogleFonts.manrope(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Text(
+                    "Followers",
+                    style: GoogleFonts.manrope(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFA5A5A5),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          FlowvaButton.whiteButton(
+            apply: () =>
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) =>
+                        EditProfilePage(
+                            userProfile: userProfile
+                        ),
+                  ),
+                ).then((v) {
+                  userCubit.fetchUserProfile();
+                }),
+            name: "Edit Profile",
+            color: Colors.black
+          ),
+
+        const SizedBox(height: 20),
+
+        // Referral Section
+
+        Container(
+          width: double.infinity,
+          // height: 220,
+          decoration: BoxDecoration(
+            color: kCard,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: Colors.black.withOpacity(0.1),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0xFFAAA7A7).withOpacity(0.1),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 10,
+          ),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Your referral link',
+                    style: GoogleFonts.manrope(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Image.asset("assets/images/copy.png"),
+                ],
+              ),
+              SizedBox(height: 8),
+              // Referral link pill
+              GestureDetector(
+                onTap: () {
+                  Clipboard.setData(
+                    const ClipboardData(
+                      text: 'https://flowva.ref.12419',
+                    ),
+                  );
+                },
+                child: Container(
+                  width: 250,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: kBackground,
+                    borderRadius: BorderRadius.circular(28),
+
+                    boxShadow: [
+                      BoxShadow(
+                        color: kPurple.withOpacity(0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.link, size: 18, color: kPurple),
+                      SizedBox(width: 8),
+                      Text(
+                        'https://flowva.ref.12419',
+                        style: GoogleFonts.manrope(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF9013FE),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 20),
+              FlowvaButton.blueButton(
+                name: "Share Referral Link",
+                color: Colors.white,
+                icon: Image.asset(
+                  "assets/images/share.png",
+                  color: Colors.white,
+                ),
+                apply: () =>
+                    showDialog(
+                      context: context,
+                      barrierColor: Colors.black.withOpacity(0.3),
+                      builder: (_) => const ShareProfileWidget(),
+                    ),
+              ),
+              const SizedBox(height: 20),
+              // Progress row
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // coin circle
+                  Image.asset(
+                    "assets/images/one_50.png",
+                    height: 50,
+                  ),
+                  const SizedBox(width: 12),
+                  // center column with next unlock and progress
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Next Reward :',
+                          style: GoogleFonts.manrope(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Row(
+                          mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '1000',
+                              style: GoogleFonts.manrope(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFF9013FE),
+                              ),
+                            ),
+
+                            RichText(
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "1 ",
+                                    style:
+                                    GoogleFonts.manrope(
+                                      fontSize: 16,
+                                      color: Colors.black,
+                                      fontWeight:
+                                      FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: "/1000",
+                                    style:
+                                    GoogleFonts.manrope(
+                                      fontSize: 14,
+                                      color: Colors.grey,
+                                      fontWeight:
+                                      FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            right: 8.0,
+                          ),
+                          child: ClipRRect(
+                            borderRadius:
+                            BorderRadius.circular(12),
+                            child: LinearProgressIndicator(
+                              minHeight: 8,
+                              value: 0.6,
+                              // 1 / 10 shown in screenshot
+                              backgroundColor: Color(0xFFF1F1F1),
+                              valueColor:
+                              AlwaysStoppedAnimation(
+                                kPurple,
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
+                  ),
 
-                    const SizedBox(height: 20),
-
-                    // Recent Activity Section
-                    Text(
-                      "Recent Activity",
-                      style: GoogleFonts.manrope(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          width: 0.5,
-                          color: Color(0xFFD9D9D9),
+                  // right fraction
+                ],
+              ),
+              SizedBox(height: 20),
+              // you referred row
+              Row(
+                mainAxisAlignment:
+                MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'You referred',
+                        style: GoogleFonts.manrope(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
                         ),
                       ),
-
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 12),
-
-                            Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 12,
-                                  backgroundImage: NetworkImage(
-                                    "https://i.pravatar.cc/100",
-                                  ), // sample avatar
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "James Martins ➝ Framer",
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                      Text(
-                                        "20min",
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFFA5A5A5),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 20),
-                            Text(
-                              "A great tool for Web designers, smooth web design doesnt come any better.",
-                              style: GoogleFonts.manrope(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              "★★★★★",
-                              style: TextStyle(color: Colors.purple),
-                            ),
-                            const SizedBox(height: 16),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.all(15),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedFavourite,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Container(
-                                      padding: EdgeInsets.all(15),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedComment02,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedShare03,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Container(
-                                      padding: EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: Icon(Icons.more_horiz),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
+                      SizedBox(width: 8),
+                      Icon(
+                        Icons.info_outline,
+                        size: 18,
+                        color: Colors.black38,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Image.asset("assets/images/user.png"),
+                      SizedBox(width: 6),
+                      Text(
+                        '0',
+                        style: GoogleFonts.manrope(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF191919),
                         ),
                       ),
-                    ),
-
-                    const SizedBox(height: 16),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          width: 0.5,
-                          color: Color(0xFFD9D9D9),
-                        ),
-                      ),
-
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 12),
-
-                            Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 12,
-                                  backgroundImage: NetworkImage(
-                                    "https://i.pravatar.cc/100",
-                                  ), // sample avatar
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "James Martins ➝ Framer",
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                      Text(
-                                        "20min",
-                                        style: GoogleFonts.manrope(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFFA5A5A5),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 20),
-                            Text(
-                              "A great tool for Web designers, smooth web design doesnt come any better.",
-                              style: GoogleFonts.manrope(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              "★★★★★",
-                              style: TextStyle(color: Colors.purple),
-                            ),
-                            const SizedBox(height: 16),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.all(15),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedFavourite,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Container(
-                                      padding: EdgeInsets.all(15),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedComment02,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedShare03,
-                                        color: Colors.black,
-                                        strokeWidth: 2.5,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Container(
-                                      padding: EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFF1F1F1),
-                                        borderRadius: BorderRadius.circular(50),
-                                        // border: Border.all(color: Colors.black.withOpacity(0.2)),
-                                      ),
-                                      child: Icon(Icons.more_horiz),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Referral Section
-                    Container(
-                      width: double.infinity,
-                      height: 330,
-                      decoration: BoxDecoration(
-                        color: Color(0xFFF1F1F1),
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.only(top: 20),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                'Your referral link',
-                                style: GoogleFonts.manrope(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              SizedBox(width: 8),
-                              Image.asset("assets/images/copy.png"),
-                            ],
-                          ),
-                          SizedBox(height: 8),
-                          // Referral link pill
-                          GestureDetector(
-                            onTap: () {
-                              Clipboard.setData(
-                                const ClipboardData(
-                                  text: 'https://flowva.ref.12419',
-                                ),
-                              );
-                            },
-                            child: Container(
-                              width: 250,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: kBackground,
-                                borderRadius: BorderRadius.circular(28),
-
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: kPurple.withOpacity(0.12),
-                                    blurRadius: 12,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.link, size: 18, color: kPurple),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    'https://flowva.ref.12419',
-                                    style: GoogleFonts.manrope(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xFF9013FE),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-
-                          Container(
-                            width: double.infinity,
-                            height: 220,
-                            decoration: BoxDecoration(
-                              color: kCard,
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: Colors.black.withOpacity(0.1),
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 10,
-                            ),
-                            child: Column(
-                              children: [
-                                FlowvaButton.blueButton(
-                                  name: "Share Referral Link",
-                                  color: Colors.white,
-                                  icon: Image.asset(
-                                    "assets/images/share.png",
-                                    color: Colors.white,
-                                  ),
-                                  apply: () => showDialog(
-                                    context: context,
-                                    barrierColor: Colors.black.withOpacity(0.3),
-                                    builder: (_) => const ShareProfileWidget(),
-                                  ),
-                                ),
-                                const SizedBox(height: 20),
-                                // Progress row
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    // coin circle
-                                    Image.asset(
-                                      "assets/images/one_50.png",
-                                      height: 50,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    // center column with next unlock and progress
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'Next Unlock :',
-                                            style: GoogleFonts.manrope(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              color: Colors.black87,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 2),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                '1000',
-                                                style: GoogleFonts.manrope(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Color(0xFF9013FE),
-                                                ),
-                                              ),
-
-                                              RichText(
-                                                text: TextSpan(
-                                                  children: [
-                                                    TextSpan(
-                                                      text: "1 ",
-                                                      style:
-                                                          GoogleFonts.manrope(
-                                                            fontSize: 16,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                    ),
-                                                    TextSpan(
-                                                      text: "/10",
-                                                      style:
-                                                          GoogleFonts.manrope(
-                                                            fontSize: 12,
-                                                            color: Colors.grey,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              right: 8.0,
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              child: LinearProgressIndicator(
-                                                minHeight: 8,
-                                                value: 0.6,
-                                                // 1 / 10 shown in screenshot
-                                                backgroundColor: kLightGray,
-                                                valueColor:
-                                                    AlwaysStoppedAnimation(
-                                                      kPurple,
-                                                    ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-
-                                    // right fraction
-                                  ],
-                                ),
-                                SizedBox(height: 25),
-                                // you referred row
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'You referred',
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.black,
-                                          ),
-                                        ),
-                                        SizedBox(width: 8),
-                                        Icon(
-                                          Icons.info_outline,
-                                          size: 18,
-                                          color: Colors.black38,
-                                        ),
-                                      ],
-                                    ),
-                                    Row(
-                                      children: [
-                                        Image.asset("assets/images/user.png"),
-                                        SizedBox(width: 6),
-                                        Text(
-                                          '0',
-                                          style: GoogleFonts.manrope(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
-                                            color: Color(0xFF191919),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
+        SizedBox(height: 20),
+        Text(
+          "Come hang with us...",
+          style: GoogleFonts.manrope(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        SizedBox(height: 20,),
+        Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFFBFBFC),
+                        Color(0xFFDBDDE8),
+                      ])
+              ),
+              child: Container(
+                padding: EdgeInsets.all(8),
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: Color(0xFF0062E0)
+                ),
+                child: Image.asset("assets/images/fb.png", fit: BoxFit.fill,),
+              ),
+            ),
+            SizedBox(width: 20,),
+            Container(
+              padding: EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFFBFBFC),
+                        Color(0xFFDBDDE8),
+                      ])
+              ),
+              child: Container(
+
+
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          Color(0xFFFBFBFC),
+                          Color(0xFFDBDDE8),
+                        ])
+                ),
+                child: Image.asset(
+                  "assets/images/insta.png", fit: BoxFit.cover,),
+              ),
+            ),
+            SizedBox(width: 20,),
+            Container(
+              padding: EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFFBFBFC),
+                        Color(0xFFDBDDE8),
+                      ])
+              ),
+              child: Container(
+                padding: EdgeInsets.all(8),
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: Colors.black
+                ),
+                child: Image.asset("assets/images/xx.png"),
+              ),
+            ),
+            SizedBox(width: 20,),
+            Container(
+              padding: EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFFBFBFC),
+                        Color(0xFFDBDDE8),
+                      ])
+              ),
+              child: Container(
+                padding: EdgeInsets.all(8),
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: Color(0xFF0062E0)
+                ),
+                child: Image.asset("assets/images/linkedin.png"),
+              ),
+            ),
+            SizedBox(width: 20,),
+            Container(
+              padding: EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFFBFBFC),
+                        Color(0xFFDBDDE8),
+                      ])
+              ),
+              child: Container(
+                padding: EdgeInsets.all(8),
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: Colors.black
+                ),
+                child: Image.asset("assets/images/tictok.png"),
+              ),
+            )
+          ],
+        ),
+        SizedBox(height: 20,),
+        ],
       ),
+    ),)
+    ,
     );
   }
 }

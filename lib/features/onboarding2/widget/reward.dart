@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:confetti/confetti.dart';
 import 'package:flowva/features/common/flowva_button.dart';
 import 'package:flowva/features/onboarding2/progress_step.dart';
+import 'package:flowva/features/otp/presentation/verify_otp_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_confetti/flutter_confetti.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,6 +21,14 @@ class _RewardWidgetState extends State<RewardWidget> {
 
   @override
   void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      Confetti.launch(
+          context,
+          options: const ConfettiOptions(
+              particleCount: 100, spread: 70, y: 0.6)
+      );
+    });
+
     super.initState();
 
 
@@ -75,28 +84,28 @@ class _RewardWidgetState extends State<RewardWidget> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Image.asset("assets/images/one_50.png",height: 124,),
+                    Image.asset("assets/images/one_50.png",height: 100,),
                     const SizedBox(height: 24),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 30),
                       child: Text(
-                        "You've earned 50 Coins just for joining!",
+                        "You've earned +50 Coins just for joining!",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.manrope(
                           fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
                           color: Colors.black,
                         ),
                       ),
                     ),
                     const SizedBox(height: 10),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 60),
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
                       child: Text(
-                        "Bring a friend to Flowva and receive 25 points. Helping others is rewarding too.",
+                        "Bring a friend to Bravoo and earn 50 Coins. Helping others is rewarding too.",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.dmSans(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w400,
                           color: Colors.grey,
                         ),
@@ -108,14 +117,14 @@ class _RewardWidgetState extends State<RewardWidget> {
                       apply: () => Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => StepProgressPage(),
+                          builder: (context) => VerifyOtpPage(),
                         ),
                       ),
                       color: Colors.black
                     ),
                     FlowvaButton.blueButton(
-                      name: "Invite a friend",
-                      apply: (){}
+                      name: "Go to mission",
+                      apply: ()=>Navigator.pop(context)
                     ),
                   ],
                 ),
@@ -127,14 +136,9 @@ class _RewardWidgetState extends State<RewardWidget> {
         ),
 
 
-
-
-    /// call the kill method to kill the confetti
-    /// controller.kill();
-
-
     ],
     );
   }
 
 }
+

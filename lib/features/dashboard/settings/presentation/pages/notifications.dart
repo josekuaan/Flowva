@@ -45,7 +45,7 @@ class _NotificationSettingPageState extends State<NotificationSettingPage> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         children: [
           // Logging in section
-          const SectionTitle(title: "Tool tips and Offers"),
+          const SectionTitle(title: "Rewards and missions"),
 
           CustomTile(
               title: "Suggestions and Offers",
@@ -62,7 +62,7 @@ class _NotificationSettingPageState extends State<NotificationSettingPage> {
                     barrierColor: Colors.transparent,
                     backgroundColor: Colors.transparent,
                     // important for blur
-                    builder: (_) =>CreatePasswordWidget()
+                    builder: (_) =>NotificationWidget()
                 );
               }
           ),
@@ -215,7 +215,7 @@ class SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: GoogleFonts.manrope(
-          fontSize: 14,
+          fontSize: 16,
           fontWeight: FontWeight.w600,
           color: Color(0xFF767676),
         ),
@@ -253,7 +253,7 @@ class CustomTile extends StatelessWidget {
         title: Text(
           title,
           style: GoogleFonts.manrope(
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
             color: Color(0xFF5F5F5F),
           ),
@@ -262,7 +262,7 @@ class CustomTile extends StatelessWidget {
         subtitle:Text(
           subtitle!,
           style: GoogleFonts.manrope(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
             color: Color(0xFF191919),
           ),
@@ -282,8 +282,7 @@ class NotificationWidget extends StatefulWidget {
 }
 
 class _NotificationWidgetState extends State<NotificationWidget> {
-  final passWord = TextEditingController();
-  final cp = TextEditingController();
+
   bool emailEnabled = false;
   bool biometricEnabled = true;
 
@@ -298,7 +297,7 @@ class _NotificationWidgetState extends State<NotificationWidget> {
           ),
         ),
         DraggableScrollableSheet(
-          initialChildSize: 0.42,
+          initialChildSize: 0.46,
           minChildSize: 0.3,
           maxChildSize: 0.9,
           builder: (ctx, scrollController) {
@@ -336,7 +335,7 @@ class _NotificationWidgetState extends State<NotificationWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Tool tips and offers',
+                          'Rewards and offers',
                           style: GoogleFonts.manrope(
                             fontSize: 20,
                             fontWeight: FontWeight.w500,
@@ -364,102 +363,80 @@ class _NotificationWidgetState extends State<NotificationWidget> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: 30),
                     Container(
+
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
 
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        title: Text(
+                          "Push notifications",
+                          style: GoogleFonts.manrope(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF191919),
+                          ),
 
-                                title: Text(
-                                  "Push notifications",
-                                  style: GoogleFonts.manrope(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF191919),
-                                  ),
-
-                                ),
-
-                                trailing:   Transform.scale(
-                                  scale: 0.8,
-                                  child: CupertinoSwitch(
-                                    value: biometricEnabled,
-                                    onChanged: (v) => setState(() => biometricEnabled = v),
-
-
-                                    activeTrackColor: Color(0xFF9013FE),             // background when off
-                                  ),
-                                ),
-                                onTap: (){},
-                              ),
-                            ),
-
-
-                            SizedBox(height: 20),
-                          ],
                         ),
+
+                        trailing:   Transform.scale(
+                          scale: 0.8,
+                          child: CupertinoSwitch(
+                            value: biometricEnabled,
+                            onChanged: (v) => setState(() => biometricEnabled = v),
+
+
+                            activeTrackColor: Color(0xFF9013FE),
+                            inactiveTrackColor: Colors.white,// background when off
+                          ),
+                        ),
+                        onTap: (){},
                       ),
                     ),
-
+                    SizedBox(height: 16),
                     Container(
+                      margin: const EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(bottom: 10),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
 
-                                title: Text(
-                                  "Email",
-                                  style: GoogleFonts.manrope(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF191919),
-                                  ),
+                        title: Text(
+                          "Email",
+                          style: GoogleFonts.manrope(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF191919),
+                          ),
 
-                                ),
-
-                                trailing:   Transform.scale(
-                                  scale: 0.8,
-                                  child: CupertinoSwitch(
-                                    value: emailEnabled,
-                                    onChanged: (v) => setState(() => emailEnabled = v),
-
-
-                                    activeTrackColor: Color(0xFF9013FE),             // background when off
-                                  ),
-                                ),
-                                onTap: (){},
-                              ),
-                            ),
-
-
-                            SizedBox(height: 20),
-                          ],
                         ),
+
+                        trailing:   Transform.scale(
+                          scale: 0.8,
+                          child: CupertinoSwitch(
+                            value: emailEnabled,
+                            onChanged: (v) => setState(() => emailEnabled = v),
+
+
+                            activeTrackColor: Color(0xFF9013FE),
+                            inactiveTrackColor: Colors.white,// background when off
+                            trackOutlineColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+
+                              if (states.contains(WidgetState.selected)) {
+                                print(states);
+                                return CupertinoColors.black.withOpacity(.88);
+                              }
+                              return null; // Use the default color.
+                            }),// background when off
+                          ),
+                        ),
+                        onTap: (){},
                       ),
                     ),
                     SizedBox(height: 20),

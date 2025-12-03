@@ -28,11 +28,8 @@ class ReferralHistoryPage extends StatefulWidget {
 }
 
 class _ReferralHistoryPageState extends State<ReferralHistoryPage> {
-  final tabs = ["All", "Pending", "Joined","Mission Linked"];
 
-  bool isSelected2 = true;
 
-  int? selectedIndex2;
 
   final referrals = [
     // October 2025
@@ -148,60 +145,7 @@ class _ReferralHistoryPageState extends State<ReferralHistoryPage> {
                 ),
                 const SizedBox(height: 16),
         
-                // segmented control (chips)
-                Container(
-                  height: 40,
-                  child: Row(
-                    children: [
-                      ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        itemCount: tabs.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 20),
-                        itemBuilder: (context, index) {
-                          isSelected2 = selectedIndex2 == index;
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() => selectedIndex2 = index);
-                            },
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-        
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isSelected2 ? Colors.white : null,
-                                borderRadius: BorderRadius.circular(120),
-                                border: isSelected2
-                                    ? Border.all(
-                                  width: 0.2,
-                                  color: Colors.black.withOpacity(0.6),
-                                )
-                                    : null,
-                              ),
-                              child: Center(
-                                child: Text(
-                                  tabs[index],
-                                  style: GoogleFonts.manrope(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: isSelected2
-                                        ? Colors.black
-                                        : Colors.black.withOpacity(0.6),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
+
                 ...grouped.entries.map(
                   (entry) => _buildReferralCard(entry.key, entry.value),
                 ),
